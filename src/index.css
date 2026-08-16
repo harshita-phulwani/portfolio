@@ -1,0 +1,65 @@
+:root {
+  --bg: #050508;
+  --bg2: #0c0c14;
+  --surface: #111120;
+  --surface2: #181828;
+  --accent: #7b6ef6;
+  --accent2: #e85d8a;
+  --accent3: #38e2c5;
+  --text: #f0eeff;
+  --text-dim: #8a85b0;
+  --text-dimmer: #4a4670;
+  --border: rgba(123, 110, 246, 0.15);
+  --border2: rgba(123, 110, 246, 0.08);
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Mono', monospace;
+  --font-serif: 'Instrument Serif', serif;
+  --glow: 0 0 40px rgba(123, 110, 246, 0.3);
+  --glow2: 0 0 60px rgba(232, 93, 138, 0.2);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+::selection {
+  background: rgba(123, 110, 246, 0.4);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: none;
+}
