@@ -7,6 +7,7 @@ const styles = {
     width: 32, height: 32,
     borderRadius: '50%',
     border: '1.5px solid rgba(45,212,191,0.8)',
+    opacity: 0,
     pointerEvents: 'none',
     zIndex: 99999,
     transform: 'translate(-50%,-50%)',
@@ -19,6 +20,7 @@ const styles = {
     width: 6, height: 6,
     borderRadius: '50%',
     background: 'var(--accent)',
+    opacity: 0,
     pointerEvents: 'none',
     zIndex: 99999,
     transform: 'translate(-50%,-50%)',
@@ -32,6 +34,8 @@ export default function Cursor() {
 
   useEffect(() => {
     const move = (e) => {
+      // Hidden until the mouse moves, so it doesn't sit in the corner.
+      [outerRef, innerRef].forEach((r) => { if (r.current) r.current.style.opacity = 1; });
       if (outerRef.current) {
         outerRef.current.style.left = e.clientX + 'px';
         outerRef.current.style.top = e.clientY + 'px';
@@ -47,8 +51,8 @@ export default function Cursor() {
 
   return (
     <>
-      <div ref={outerRef} style={styles.outer} />
-      <div ref={innerRef} style={styles.inner} />
+      <div ref={outerRef} className="cursor" style={styles.outer} />
+      <div ref={innerRef} className="cursor" style={styles.inner} />
     </>
   );
 }

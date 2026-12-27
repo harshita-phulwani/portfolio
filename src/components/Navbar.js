@@ -5,6 +5,7 @@ const navItems = ['Why Me', 'Experience',  'Skills', 'Projects', 'Education', 'C
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('Why Me');
+  const [open, setOpen] = useState(false); // menu on small screens
 
   useEffect(() => {
     // 1. Handle Scroll logic (Background + Top-of-page forced active)
@@ -55,37 +56,35 @@ export default function Navbar() {
     };
   }, []);
 
-  const scrollTo = (item) => {
-    const sectionId = item.toLowerCase().replace(/\s+/g, '-');
-    const element = document.getElementById(sectionId);
-    
-    if (element) {
-      const offset = 80; 
-      const bodyRect = document.body.getBoundingClientRect().top;
-      const elementRect = element.getBoundingClientRect().top;
-      const elementPosition = elementRect - bodyRect;
-      const offsetPosition = elementPosition - offset;
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [open]);
 
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
+  const scrollTo = (item) => {
+    setOpen(false);
+    const sectionId = item.toLowerCase().replace(/\s+/g, '-');
+    // The offset for this fixed bar is scroll-margin-top in index.css.
+    document.getElementById(sectionId)?.scrollIntoView();
   };
 
   return (
-    <nav style={{
+    <nav className="navbar" style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
-      padding: '0 48px',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       height: 64,
-      background: scrolled ? 'rgba(11,18,32,0.9)' : 'transparent',
+      background: open ? 'var(--navy)' : scrolled ? 'rgba(11,18,32,0.9)' : 'transparent',
       backdropFilter: scrolled ? 'blur(20px)' : 'none',
-      borderBottom: scrolled ? '1px solid rgba(148,163,184,0.16)' : 'none',
+      borderBottom: scrolled || open ? '1px solid rgba(148,163,184,0.16)' : 'none',
       transition: 'all 0.4s ease',
     }}>
-      <div
+      <button
+        aria-label="Back to top"
         style={{
+          border: 'none',
+          padding: '8px 0',
           fontFamily: 'var(--font-display)',
           fontWeight: 800,
           fontSize: 18,
@@ -96,9 +95,13 @@ export default function Navbar() {
           cursor: 'pointer',
         }}
         onClick={() => scrollTo('Why Me')}
-      >HP</div>
+      >HP</button>
 
-      <div style={{ display: 'flex', gap: 8 }}>
+      <button className="nav-toggle" aria-label="Menu" aria-expanded={open} aria-controls="nav-items" onClick={() => setOpen(!open)}>
+        {open ? '✕' : '☰'}
+      </button>
+
+      <div id="nav-items" className={`nav-items${open ? ' open' : ''}`}>
         {navItems.map(item => (
           <button
             key={item}

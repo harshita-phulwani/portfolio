@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
+import useInView from '../useInView';
 import { SectionLabel, sectionTitle } from './Experience';
 
 const education = [
@@ -36,27 +37,17 @@ const leadership = [
   { role: 'Technical Volunteer', context: 'College Council', icon: '💻' },
 ];
 
-function useInView(ref) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.1 });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [ref]);
-  return inView;
-}
-
 export default function Education() {
   const ref = useRef(null);
   const inView = useInView(ref);
 
   return (
-    <section id="education" style={{ padding: '120px 72px', background: 'var(--bg2)', position: 'relative' }}>
+    <section id="education" className="section" style={{ background: 'var(--bg2)' }}>
       <div ref={ref} style={{ maxWidth: 1000, margin: '0 auto' }}>
         <SectionLabel label="Education & Leadership" inView={inView} />
         <h2 style={{ ...sectionTitle, marginBottom: 60 }}>Background & Impact</h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 48 }}>
+        <div className="education-columns">
           {/* Education timeline */}
           <div>
             <div style={{

@@ -16,10 +16,16 @@ export default function Hero() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+    const fit = () => {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+    };
+    fit();
 
-    const particles = Array.from({ length: 60 }, () => ({
+    // Fewer particles on small screens: less clutter and less work for phones.
+    const count = Math.min(60, Math.round((canvas.width * canvas.height) / 12000));
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
       vx: (Math.random() - 0.5) * 0.3,
@@ -56,13 +62,13 @@ export default function Hero() {
           }
         });
       });
-      animId = requestAnimationFrame(draw);
+      if (!still) animId = requestAnimationFrame(draw);
     };
     draw();
 
     const onResize = () => {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      fit();
+      if (still) draw();
     };
     window.addEventListener('resize', onResize);
     return () => {
@@ -104,8 +110,8 @@ export default function Hero() {
   }, []);
 
   return (
-    <section id="about" style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', overflow: 'hidden' }}>
-      <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, zIndex: 0 }} />
+    <section id="why-me" className="hero">
+      <canvas ref={canvasRef} style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0 }} />
 
       {/* Gradient orbs */}
       <div style={{
@@ -134,7 +140,7 @@ export default function Hero() {
         .hero-line { animation: fadeUp 0.8s ease forwards; opacity: 0; }
       `}</style>
 
-      <div style={{ position: 'relative', zIndex: 1, padding: '0 72px', maxWidth: 900, marginTop: 64 }}>
+      <div className="hero-content">
         <div className="hero-line" style={{ animationDelay: '0.1s', marginBottom: 16 }}>
           <span style={{
             fontFamily: 'var(--font-body)',
@@ -151,7 +157,6 @@ export default function Hero() {
         <div className="hero-line" style={{ animationDelay: '0.25s', marginBottom: 8 }}>
           <h1 style={{
             fontFamily: 'var(--font-display)',
-            fontSize: 'clamp(52px, 8vw, 96px)',
             fontWeight: 800,
             lineHeight: 1.0,
             letterSpacing: '-0.04em',
@@ -188,7 +193,7 @@ If you want innovation — you’re looking at it.
       </div>
 
       {/* Scroll hint with fade out transition */}
-      <div style={{
+      <div className="scroll-hint" style={{
         position: 'absolute', bottom: 40, left: '50%', transform: 'translateX(-50%)',
         display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
         color: 'var(--text-dimmer)', fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase',

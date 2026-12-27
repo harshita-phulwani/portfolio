@@ -1,16 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
+import useInView from '../useInView';
 import { SectionLabel, sectionTitle } from './Experience';
 import { useContent } from '../content';
-
-function useInView(ref) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.1 });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [ref]);
-  return inView;
-}
 
 export default function Projects() {
   const { projects } = useContent();
@@ -18,12 +9,18 @@ export default function Projects() {
   const inView = useInView(ref);
 
   return (
-    <section id="projects" style={{ padding: '120px 72px', background: 'var(--bg2)', position: 'relative' }}>
+    <section id="projects" className="section" style={{ background: 'var(--bg2)' }}>
       <style>{`
         .proj-card { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s; }
-        .proj-card:hover { transform: translateY(-6px) !important; }
-        .proj-link-container { transition: all 0.2s; opacity: 0; display: flex; gap: 16px; }
-        .proj-card:hover .proj-link-container { opacity: 1 !important; }
+        .proj-link-container { transition: all 0.2s; display: flex; flex-wrap: wrap; gap: 16px; }
+        /* With only a mouse, the links appear on hover. Everywhere else they are always visible. */
+        @media (hover: hover) and (pointer: fine) {
+          .proj-card:hover { transform: translateY(-6px) !important; }
+          .proj-link-container { opacity: 0; }
+          .proj-card:hover .proj-link-container, .proj-link-container:focus-within { opacity: 1; }
+        }
+        /* Laptops with a touchscreen */
+        @media (any-pointer: coarse) { .proj-link-container { opacity: 1; } }
         .inner-link { text-decoration: none; }
         .inner-link:hover { text-decoration: underline; }
       `}</style>
@@ -37,16 +34,15 @@ export default function Projects() {
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 320px), 1fr))',
           gap: 24,
         }}>
           {projects.map((p, i) => (
             <div
               key={i}
-              className="proj-card"
+              className="proj-card card"
               style={{
                 display: 'block',
-                padding: '32px',
                 border: `1px solid ${p.highlight ? 'rgba(45,212,191,0.38)' : 'var(--border2)'}`,
                 borderRadius: 12,
                 background: p.highlight ? 'linear-gradient(135deg, rgba(45,212,191,0.1), rgba(167,139,250,0.06))' : 'var(--surface)',
@@ -80,7 +76,7 @@ export default function Projects() {
                 {p.subtitle}
               </div>
               
-              <p style={{ fontSize: 13, color: 'var(--text-dim)', lineHeight: 1.7, marginBottom: 20 }}>{p.description}</p>
+              <p className="body-text" style={{ color: 'var(--text-dim)', lineHeight: 1.7, marginBottom: 20 }}>{p.description}</p>
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 24 }}>
                 {(p.tags || []).map(t => (

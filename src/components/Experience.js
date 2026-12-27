@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
+import useInView from '../useInView';
 
 const experiences = [
   {
@@ -19,22 +20,12 @@ const experiences = [
   },
 ];
 
-function useInView(ref) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.15 });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [ref]);
-  return inView;
-}
-
 export default function Experience() {
   const ref = useRef(null);
   const inView = useInView(ref);
 
   return (
-    <section id="experience" style={{ padding: '120px 72px', position: 'relative' }}>
+    <section id="experience" className="section">
       <style>{`
         @keyframes slideIn { from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:translateX(0)} }
         .exp-card { transition: border-color 0.3s, box-shadow 0.3s; }
@@ -50,7 +41,6 @@ export default function Experience() {
         {experiences.map((exp, i) => (
           <div key={i} className="exp-card" style={{
             position: 'relative',
-            padding: '48px',
             border: '1px solid var(--border)',
             borderRadius: 12,
             background: 'var(--surface)',
@@ -78,7 +68,7 @@ export default function Experience() {
 
             <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 32 }}>
               {exp.bullets.map((b, j) => (
-                <li key={j} style={{ display: 'flex', gap: 12, color: 'var(--text-dim)', fontSize: 13, lineHeight: 1.7 }}>
+                <li key={j} className="body-text" style={{ display: 'flex', gap: 12, color: 'var(--text-dim)', lineHeight: 1.7 }}>
                   <span style={{ color: exp.color, flexShrink: 0, marginTop: 2 }}>◆</span>
                   {b}
                 </li>

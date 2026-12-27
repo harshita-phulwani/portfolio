@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
+import useInView from '../useInView';
 import { SectionLabel, sectionTitle } from './Experience';
 import { useContent } from '../content';
 
@@ -26,23 +27,13 @@ const links = [
   { label: 'Resume', value: 'Download Resume', icon: <IconDrive /> },
 ];
 
-function useInView(ref) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.1 });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [ref]);
-  return inView;
-}
-
 export default function Contact() {
   const { resumeUrl } = useContent();
   const ref = useRef(null);
   const inView = useInView(ref);
 
   return (
-    <section id="contact" style={{ padding: '120px 72px 80px', position: 'relative', overflow: 'hidden' }}>
+    <section id="contact" className="section" style={{ paddingBottom: 80, overflow: 'hidden' }}>
       <style>{`
         @keyframes rotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
         .contact-link { transition: all 0.25s ease; color: var(--text); }
@@ -85,14 +76,7 @@ export default function Contact() {
 You know where to find me!
         </p>
 
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: 16,
-          marginBottom: 60,
-          alignItems: 'center',
-          gridTemplateRows: 'auto auto',
-        }}>
+        <div className="contact-links" style={{ marginBottom: 60 }}>
           {links.map((l, i) => (
             <a key={i} href={l.href || resumeUrl} target={l.href?.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer"
               className="contact-link"
@@ -118,7 +102,7 @@ You know where to find me!
               }}>
                 {l.icon}
               </span>
-              <div>
+              <div style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
                 <div style={{ fontSize: 10, color: 'var(--text-dimmer)', letterSpacing: '0.15em', textTransform: 'uppercase', fontFamily: 'var(--font-body)', marginBottom: 3 }}>{l.label}</div>
                 <div style={{ fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-body)' }}>{l.value}</div>
               </div>

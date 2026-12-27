@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
+import useInView from '../useInView';
 import { SectionLabel, sectionTitle } from './Experience';
 import { useContent } from '../content';
 
@@ -25,23 +26,13 @@ const skillGroups = [
   },
 ];
 
-function useInView(ref) {
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { threshold: 0.1 });
-    if (ref.current) obs.observe(ref.current);
-    return () => obs.disconnect();
-  }, [ref]);
-  return inView;
-}
-
 export default function Skills() {
   const { certifications } = useContent();
   const ref = useRef(null);
   const inView = useInView(ref);
 
   return (
-    <section id="skills" style={{ padding: '120px 72px', position: 'relative' }}>
+    <section id="skills" className="section">
       <style>{`
         .skill-pill { transition: all 0.2s; }
         .skill-pill:hover { transform: translateY(-2px); }
@@ -51,10 +42,9 @@ export default function Skills() {
         <SectionLabel label="Skills" inView={inView} />
         <h2 style={{ ...sectionTitle, marginBottom: 60 }}>My toolkit</h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, marginBottom: 64 }}>
+        <div className="skill-groups" style={{ marginBottom: 64 }}>
           {skillGroups.map((group, i) => (
-            <div key={i} style={{
-              padding: '32px',
+            <div key={i} className="card" style={{
               border: '1px solid var(--border2)',
               borderRadius: 12,
               background: 'var(--surface)',
@@ -101,7 +91,7 @@ export default function Skills() {
             color: 'var(--text-dimmer)', marginBottom: 32,
           }}>Certifications & Credentials</div>
           
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 20 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 20 }}>
             {certifications.map((c, i) => (
               <div key={i} style={{
                 position: 'relative',
