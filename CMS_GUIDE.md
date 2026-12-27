@@ -10,7 +10,7 @@ within about a minute. Nothing is rebuilt or redeployed.
    `main`. Uploading the `build` folder by hand does not work, because the admin needs Netlify
    Functions. Build settings come from `netlify.toml`.
 2. **Set the password.** In the site's environment variables, add `ADMIN_PASSWORD` with at least
-   12 characters (use a password manager and don't reuse another password). Then trigger a new
+   11 characters (use a password manager and don't reuse another password). Then trigger a new
    deploy so it takes effect.
 
 To change the password, change the variable and redeploy. That also signs out every device.

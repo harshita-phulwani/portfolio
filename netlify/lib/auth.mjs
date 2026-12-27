@@ -2,7 +2,7 @@ import { createHmac, scryptSync, timingSafeEqual } from 'node:crypto';
 
 const COOKIE = 'portfolio_admin';
 const SESSION_SECONDS = 7 * 24 * 60 * 60;
-const MIN_PASSWORD_LENGTH = 12;
+const MIN_PASSWORD_LENGTH = 11;
 
 const derive = (password) => scryptSync(password, 'portfolio-admin', 32);
 
