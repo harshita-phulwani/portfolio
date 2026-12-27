@@ -1,21 +1,32 @@
 :root {
-  --bg: #050508;
-  --bg2: #0c0c14;
-  --surface: #111120;
-  --surface2: #181828;
-  --accent: #7b6ef6;
-  --accent2: #e85d8a;
-  --accent3: #38e2c5;
-  --text: #f0eeff;
-  --text-dim: #8a85b0;
-  --text-dimmer: #4a4670;
-  --border: rgba(123, 110, 246, 0.15);
-  --border2: rgba(123, 110, 246, 0.08);
+  --navy: #0B1220;
+  --slate: #141C2F;
+  --teal: #2DD4BF;
+  --violet: #A78BFA;
+  --off-white: #E6EAF2;
+  --cool-gray: #94A3B8;
+  --navy-rgb: 11, 18, 32;
+  --teal-rgb: 45, 212, 191;
+  --violet-rgb: 167, 139, 250;
+  --off-white-rgb: 230, 234, 242;
+  --cool-gray-rgb: 148, 163, 184;
+  --bg: var(--navy);
+  --bg2: var(--slate);
+  --surface: var(--slate);
+  --surface2: var(--slate);
+  --accent: var(--teal);
+  --accent2: var(--violet);
+  --accent3: var(--teal);
+  --text: var(--off-white);
+  --text-dim: rgba(var(--cool-gray-rgb), 0.9);
+  --text-dimmer: rgba(var(--cool-gray-rgb), 0.68);
+  --border: rgba(var(--teal-rgb), 0.22);
+  --border2: rgba(var(--cool-gray-rgb), 0.16);
   --font-display: 'Syne', sans-serif;
   --font-body: 'DM Mono', monospace;
   --font-serif: 'Instrument Serif', serif;
-  --glow: 0 0 40px rgba(123, 110, 246, 0.3);
-  --glow2: 0 0 60px rgba(232, 93, 138, 0.2);
+  --glow: 0 0 40px rgba(var(--teal-rgb), 0.16);
+  --glow2: 0 0 60px rgba(var(--violet-rgb), 0.12);
 }
 
 *, *::before, *::after {
@@ -40,8 +51,8 @@ body {
 }
 
 ::selection {
-  background: rgba(123, 110, 246, 0.4);
-  color: #fff;
+  background: rgba(var(--teal-rgb), 0.42);
+  color: var(--navy);
 }
 
 ::-webkit-scrollbar {

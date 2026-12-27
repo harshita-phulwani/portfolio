@@ -1,61 +1,27 @@
 import { useEffect, useRef, useState } from 'react';
 import { SectionLabel, sectionTitle } from './Experience';
+import { useContent } from '../content';
 
 const skillGroups = [
   {
     label: 'Core Programming',
-    color: '#7b6ef6',
+    color: '#2DD4BF',
     skills: ['Python', 'Java','JavaScript', 'React JS','SQL', 'NoSQL', 'C#', 'OOP', 'Data Structures & Algorithms'],
   },
   {
     label: 'AI & LLMs',
-    color: '#e85d8a',
+    color: '#A78BFA',
     skills: ['OpenAI GPT-4', 'GitHub Copilot', 'Claude Sonnet', 'Gemini', 'Ollama','Hugging Face', 'LLM Prompt Engineering', 'Machine Learning', 'Computer Vision'],
   },
   {
     label: 'Cloud & Databases',
-    color: '#38e2c5',
+    color: '#2DD4BF',
     skills: ['Azure', 'AWS', 'SQL Server', 'MySQL', 'MongoDB', 'Firebase'],
   },
   {
     label: 'Developer Tools',
-    color: '#f0a040',
+    color: '#A78BFA',
     skills: ['GitHub', 'Git', 'Postman', 'JIRA', 'VS Code', 'Visual Studio', 'Streamlit'],
-  },
-];
-
-const certifications = [
-  { 
-    name: 'Azure AI Engineer Associate', 
-    issuer: 'Microsoft', 
-    status: 'Active',
-    color: '#0078d4',
-    logo: 'M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12z',
-    link: 'https://drive.google.com/file/d/1x5XwHHPiwO4EHQMjtbPt2mXuR6rmFpA7/view?usp=drive_link'
-  },
-  { 
-    name: 'Azure DevOps Engineer Expert', 
-    issuer: 'Microsoft', 
-    status: 'Active',
-    color: '#0078d4',
-    logo: 'M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12z',
-    link: 'https://drive.google.com/file/d/1hr7fYUjH3M2-w_LH6-1Ml3DfzmYfZ2H-/view?usp=drive_link'
-  },
-  { 
-    name: 'Azure Data Scientist Associate', 
-    issuer: 'Microsoft', 
-    status: 'Active',
-    color: '#0078d4',
-    logo: 'M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12z',
-    link: 'https://drive.google.com/file/d/1CPtYTtnkyc2vm0GqIuaP2Buw1nYG7sTM/view?usp=drive_link'
-  },
-  { 
-    name: 'Machine Learning with Python', 
-    issuer: 'IBM Professional Certification', 
-    status: 'Active',
-    color: '#0f62fe',
-    logo: 'M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12z',
-    link: 'https://drive.google.com/file/d/10gZdf7MVYBx2mhQwgfnwzdK8pSenrK76/view?usp=drive_link'
   },
 ];
 
@@ -70,6 +36,7 @@ function useInView(ref) {
 }
 
 export default function Skills() {
+  const { certifications } = useContent();
   const ref = useRef(null);
   const inView = useInView(ref);
 
@@ -111,8 +78,8 @@ export default function Skills() {
                     fontSize: 12,
                     fontFamily: 'var(--font-body)',
                     borderRadius: 4,
-                    background: `rgba(${group.color === '#7b6ef6' ? '123,110,246' : group.color === '#e85d8a' ? '232,93,138' : group.color === '#38e2c5' ? '56,226,197' : '240,160,64'},0.08)`,
-                    border: `1px solid rgba(${group.color === '#7b6ef6' ? '123,110,246' : group.color === '#e85d8a' ? '232,93,138' : group.color === '#38e2c5' ? '56,226,197' : '240,160,64'},0.2)`,
+                    background: `rgba(${group.color === '#2DD4BF' ? '45,212,191' : '167,139,250'},0.08)`,
+                    border: `1px solid rgba(${group.color === '#2DD4BF' ? '45,212,191' : '167,139,250'},0.2)`,
                     color: 'var(--text-dim)',
                     letterSpacing: '0.04em',
                     display: 'inline-block',
@@ -139,26 +106,26 @@ export default function Skills() {
               <div key={i} style={{
                 position: 'relative',
                 padding: '28px 24px',
-                border: '1px solid rgba(123,110,246,0.2)',
+                border: '1px solid rgba(45,212,191,0.22)',
                 borderRadius: 12,
-                background: 'linear-gradient(135deg, rgba(123,110,246,0.04) 0%, rgba(232,93,138,0.02) 100%)',
+                background: 'linear-gradient(135deg, rgba(45,212,191,0.045) 0%, rgba(167,139,250,0.04) 100%)',
                 transition: 'all 0.3s ease',
                 cursor: 'pointer',
                 overflow: 'hidden',
               }}
-              onClick={() => { if (c.link) window.open(c.link, '_blank'); }}
+              onClick={() => { if (c.file || c.link) window.open(c.file || c.link, '_blank'); }}
               tabIndex={0}
               role="link"
-              onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && c.link) window.open(c.link, '_blank'); }}
+              onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && (c.file || c.link)) window.open(c.file || c.link, '_blank'); }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.borderColor = c.color;
-                e.currentTarget.style.background = `linear-gradient(135deg, rgba(${c.color === '#0078d4' ? '0,120,212' : '15,98,254'},0.08) 0%, rgba(232,93,138,0.03) 100%)`;
+                e.currentTarget.style.background = `linear-gradient(135deg, rgba(${c.color === '#2DD4BF' ? '45,212,191' : '167,139,250'},0.1) 0%, rgba(167,139,250,0.05) 100%)`;
                 e.currentTarget.style.transform = 'translateY(-4px)';
-                e.currentTarget.style.boxShadow = `0 12px 24px rgba(${c.color === '#0078d4' ? '0,120,212' : '15,98,254'},0.15)`;
+                e.currentTarget.style.boxShadow = `0 12px 24px rgba(${c.color === '#2DD4BF' ? '45,212,191' : '167,139,250'},0.12)`;
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(123,110,246,0.2)';
-                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(123,110,246,0.04) 0%, rgba(232,93,138,0.02) 100%)';
+                e.currentTarget.style.borderColor = 'rgba(45,212,191,0.22)';
+                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(45,212,191,0.045) 0%, rgba(167,139,250,0.04) 100%)';
                 e.currentTarget.style.transform = 'translateY(0)';
                 e.currentTarget.style.boxShadow = 'none';
               }}>

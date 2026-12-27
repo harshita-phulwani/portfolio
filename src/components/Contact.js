@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { SectionLabel, sectionTitle } from './Experience';
+import { useContent } from '../content';
 
 // Minimal SVG Icons as Components for a clean "Outline" look
 const IconMail = () => (
@@ -22,7 +23,7 @@ const links = [
   { label: 'Email', value: 'phulwaniharshi@gmail.com', href: 'mailto:phulwaniharshi@gmail.com', icon: <IconMail /> },
   { label: 'LinkedIn', value: 'linkedin.com/in/harshita-phulwani', href: 'https://www.linkedin.com/in/harshita-phulwani', icon: <IconLinkedin /> },
   { label: 'GitHub', value: 'github.com/harshita-phulwani', href: 'https://github.com/harshita-phulwani', icon: <IconGithub /> },
-  { label: 'Resume', value: 'Download Resume', href: 'https://drive.google.com/file/d/1r38ifLMfcPfVBp81UdOVt2myLoiDuycj/view?usp=sharing', icon: <IconDrive /> },
+  { label: 'Resume', value: 'Download Resume', icon: <IconDrive /> },
 ];
 
 function useInView(ref) {
@@ -36,6 +37,7 @@ function useInView(ref) {
 }
 
 export default function Contact() {
+  const { resumeUrl } = useContent();
   const ref = useRef(null);
   const inView = useInView(ref);
 
@@ -44,7 +46,7 @@ export default function Contact() {
       <style>{`
         @keyframes rotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
         .contact-link { transition: all 0.25s ease; color: var(--text); }
-        .contact-link:hover { transform: translateY(-4px) !important; border-color: rgba(123,110,246,0.5) !important; background: rgba(123,110,246,0.06) !important; color: #7b6ef6; }
+        .contact-link:hover { transform: translateY(-4px) !important; border-color: rgba(45,212,191,0.55) !important; background: rgba(45,212,191,0.08) !important; color: #2DD4BF; }
       `}</style>
 
       {/* Decorative rotating ring */}
@@ -52,13 +54,13 @@ export default function Contact() {
         position: 'absolute', right: -120, top: '50%', transform: 'translateY(-50%)',
         width: 500, height: 500,
         borderRadius: '50%',
-        border: '1px solid rgba(123,110,246,0.08)',
+        border: '1px solid rgba(45,212,191,0.18)',
         animation: 'rotate 30s linear infinite',
       }}>
         <div style={{
           position: 'absolute', top: '10%', left: '50%',
           width: 6, height: 6, borderRadius: '50%',
-          background: '#7b6ef6', marginLeft: -3,
+          background: 'var(--accent)', marginLeft: -3,
         }} />
       </div>
       
@@ -66,7 +68,7 @@ export default function Contact() {
         position: 'absolute', right: -60, top: '50%', transform: 'translateY(-50%)',
         width: 350, height: 350,
         borderRadius: '50%',
-        border: '1px solid rgba(232,93,138,0.06)',
+        border: '1px solid rgba(167,139,250,0.18)',
         animation: 'rotate 20s linear infinite reverse',
       }} />
 
@@ -92,7 +94,7 @@ You know where to find me!
           gridTemplateRows: 'auto auto',
         }}>
           {links.map((l, i) => (
-            <a key={i} href={l.href} target={l.href.startsWith('http') ? '_blank' : undefined} rel="noreferrer"
+            <a key={i} href={l.href || resumeUrl} target={l.href?.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer"
               className="contact-link"
               style={{
                 display: 'flex', alignItems: 'center', gap: 16,

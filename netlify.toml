@@ -1,0 +1,25 @@
+[build]
+  # npm ci reinstalls packages cleanly: the node_modules folder in this repo was
+  # created on Windows and does not run on Netlify's Linux machines.
+  command = "npm ci && npm run build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Local preview serves the finished build (run "npm run build" first).
+[dev]
+  framework = "#static"
+  publish = "build"
+  port = 8888
+
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    X-Frame-Options = "DENY"

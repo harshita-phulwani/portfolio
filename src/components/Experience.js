@@ -6,7 +6,7 @@ const experiences = [
     company: 'Tata Consultancy Services',
     period: 'April 2025 — Present',
     tag: 'Current',
-    color: '#7b6ef6',
+    color: 'var(--accent)',
     bullets: [
       'Created twin IDE extensions (Visual Studio + VS Code) that don’t just sit pretty — they track how AI actually gets used in real codebases.',
       'Wired up a full-stack telemetry engine — C#/JS → Azure Functions (Python) → SQL Server → Streamlit — turning developer behavior into clean, usable insights.',
@@ -38,9 +38,9 @@ export default function Experience() {
       <style>{`
         @keyframes slideIn { from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:translateX(0)} }
         .exp-card { transition: border-color 0.3s, box-shadow 0.3s; }
-        .exp-card:hover { border-color: rgba(123,110,246,0.4) !important; box-shadow: 0 0 60px rgba(123,110,246,0.08) !important; }
+        .exp-card:hover { border-color: rgba(45,212,191,0.45) !important; box-shadow: 0 0 60px rgba(45,212,191,0.1) !important; }
         .stack-tag { transition: all 0.2s; }
-        .stack-tag:hover { background: rgba(123,110,246,0.2) !important; color: #7b6ef6 !important; }
+        .stack-tag:hover { background: rgba(45,212,191,0.16) !important; color: #2DD4BF !important; }
       `}</style>
 
       <div ref={ref} style={{ maxWidth: 900, margin: '0 auto' }}>
@@ -62,7 +62,7 @@ export default function Experience() {
             {/* Tag */}
             <span style={{
               position: 'absolute', top: -12, right: 32,
-              background: exp.color, color: '#fff',
+              background: exp.color, color: 'var(--navy)',
               fontFamily: 'var(--font-body)', fontSize: 10,
               letterSpacing: '0.15em', textTransform: 'uppercase',
               padding: '4px 14px', borderRadius: 2,
@@ -89,7 +89,7 @@ export default function Experience() {
               {exp.stack.map(s => (
                 <span key={s} className="stack-tag" style={{
                   padding: '4px 12px', borderRadius: 2,
-                  border: '1px solid rgba(123,110,246,0.2)',
+                  border: '1px solid rgba(45,212,191,0.22)',
                   color: 'var(--text-dimmer)', fontSize: 11,
                   letterSpacing: '0.08em', fontFamily: 'var(--font-body)',
                   background: 'transparent',

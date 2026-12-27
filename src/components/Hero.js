@@ -39,7 +39,7 @@ export default function Hero() {
         if (p.y > canvas.height) p.y = 0;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(123,110,246,${p.alpha})`;
+        ctx.fillStyle = `rgba(45,212,191,${p.alpha})`;
         ctx.fill();
       });
       particles.forEach((a, i) => {
@@ -50,7 +50,7 @@ export default function Hero() {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(123,110,246,${0.08 * (1 - dist / 120)})`;
+            ctx.strokeStyle = `rgba(167,139,250,${0.12 * (1 - dist / 120)})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
@@ -112,7 +112,7 @@ export default function Hero() {
         position: 'absolute', top: '15%', right: '10%',
         width: 400, height: 400,
         borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(123,110,246,0.12) 0%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(45,212,191,0.12) 0%, transparent 70%)',
         filter: 'blur(40px)',
         animation: 'pulse 6s ease-in-out infinite',
         zIndex: 0,
@@ -121,7 +121,7 @@ export default function Hero() {
         position: 'absolute', bottom: '20%', left: '5%',
         width: 300, height: 300,
         borderRadius: '50%',
-        background: 'radial-gradient(circle, rgba(232,93,138,0.1) 0%, transparent 70%)',
+        background: 'radial-gradient(circle, rgba(167,139,250,0.12) 0%, transparent 70%)',
         filter: 'blur(40px)',
         animation: 'pulse 8s ease-in-out infinite reverse',
         zIndex: 0,
@@ -142,7 +142,7 @@ export default function Hero() {
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
             color: 'var(--accent)',
-            border: '1px solid rgba(123,110,246,0.3)',
+            border: '1px solid rgba(45,212,191,0.45)',
             padding: '4px 12px',
             borderRadius: 2,
           }}>Available for opportunities</span>
@@ -163,7 +163,7 @@ export default function Hero() {
               fontFamily: 'var(--font-serif)',
               fontStyle: 'italic',
               fontWeight: 400,
-              background: 'linear-gradient(135deg, #7b6ef6 0%, #e85d8a 50%, #38e2c5 100%)',
+              background: 'linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
             }}>Phulwani</span>

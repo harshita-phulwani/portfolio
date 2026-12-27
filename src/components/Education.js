@@ -8,7 +8,7 @@ const education = [
     board: 'AKTU',
     period: '2021 — 2025',
     cgpa: '7.54',
-    color: '#7b6ef6',
+    color: '#2DD4BF',
     icon: '🎓',
   },
   {
@@ -16,7 +16,7 @@ const education = [
     institution: 'Mahatma Hansraj Modern School',
     board: 'Jhansi, Uttar Pradesh',
     period: '2019 — 2021',
-    color: '#e85d8a',
+    color: '#A78BFA',
     icon: '📚',
   },
   {
@@ -24,7 +24,7 @@ const education = [
     institution: "St. Francis Convent Inter College",
     board: 'Jhansi, Uttar Pradesh',
     period: '— 2019',
-    color: '#38e2c5',
+    color: '#2DD4BF',
     icon: '🏫',
   },
 ];
@@ -69,7 +69,7 @@ export default function Education() {
               {/* Timeline line */}
               <div style={{
                 position: 'absolute', left: 7, top: 12, bottom: 12,
-                width: 1, background: 'linear-gradient(to bottom, #7b6ef6, #e85d8a, #38e2c5)',
+                width: 1, background: 'linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent))',
                 opacity: inView ? 0.4 : 0,
                 transition: 'opacity 0.8s ease 0.3s',
               }} />

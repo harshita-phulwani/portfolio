@@ -79,9 +79,9 @@ export default function Navbar() {
       padding: '0 48px',
       display: 'flex', alignItems: 'center', justifyContent: 'space-between',
       height: 64,
-      background: scrolled ? 'rgba(5,5,8,0.85)' : 'transparent',
+      background: scrolled ? 'rgba(11,18,32,0.9)' : 'transparent',
       backdropFilter: scrolled ? 'blur(20px)' : 'none',
-      borderBottom: scrolled ? '1px solid rgba(123,110,246,0.1)' : 'none',
+      borderBottom: scrolled ? '1px solid rgba(148,163,184,0.16)' : 'none',
       transition: 'all 0.4s ease',
     }}>
       <div
@@ -90,7 +90,7 @@ export default function Navbar() {
           fontWeight: 800,
           fontSize: 18,
           letterSpacing: '-0.02em',
-          background: 'linear-gradient(135deg, #7b6ef6, #e85d8a)',
+          background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
           WebkitBackgroundClip: 'text',
           WebkitTextFillColor: 'transparent',
           cursor: 'pointer',
@@ -104,9 +104,9 @@ export default function Navbar() {
             key={item}
             onClick={() => scrollTo(item)}
             style={{
-              background: active === item ? 'rgba(123,110,246,0.15)' : 'transparent',
+              background: active === item ? 'rgba(45,212,191,0.14)' : 'transparent',
               border: 'none',
-              color: active === item ? '#7b6ef6' : 'rgba(255,255,255,0.5)',
+              color: active === item ? 'var(--accent)' : 'var(--text-dim)',
               fontFamily: 'var(--font-body)',
               fontSize: 12,
               letterSpacing: '0.08em',

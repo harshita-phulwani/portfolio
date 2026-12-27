@@ -1,0 +1,95 @@
+[
+  {
+    "title": "DiagNail",
+    "subtitle": "AI-Powered Healthcare Diagnostics",
+    "description": "Published international research paper detailing non-invasive disease detection using Deep Learning & Computer Vision. Achieved 97.02% accuracy detecting clinical indicators for Melanoma and Kidney disorders.",
+    "tags": [
+      "Deep Learning",
+      "Computer Vision",
+      "Python",
+      "Healthcare AI"
+    ],
+    "link": "https://github.com/harshita-phulwani/DiagNail",
+    "paperLink": "https://catalog.lib.kyushu-u.ac.jp/opac_detail_md/?lang=1&amode=MD100000&bibid=7326956",
+    "badge": "Research Paper",
+    "highlight": true,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "Inclusive Intelligence",
+    "subtitle": "AI Feedback Analyzer",
+    "description": "Engineered a rapid prototype in a 4-hour TCS Hackathon sprint — Claude Sonnet AI pipeline for toxicity filtering and demographic signal tagging in large-scale product feedback.",
+    "tags": [
+      "Claude Sonnet",
+      "FastAPI",
+      "React",
+      "NLP"
+    ],
+    "link": "",
+    "paperLink": "",
+    "badge": "Hackathon Runner-Up",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "Face Detection",
+    "subtitle": "Real-Time CV System",
+    "description": "Real-time face detection system built with OpenCV and Python, enabling fast and accurate identification across live video streams.",
+    "tags": [
+      "OpenCV",
+      "Python",
+      "Computer Vision"
+    ],
+    "link": "https://github.com/harshita-phulwani/FaceDetection",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "Cars & Pedestrian Detection",
+    "subtitle": "Object Detection Pipeline",
+    "description": "OpenCV-based detection pipeline for identifying vehicles and pedestrians in real-time — useful for smart traffic and safety systems.",
+    "tags": [
+      "OpenCV",
+      "Python",
+      "Object Detection"
+    ],
+    "link": "https://github.com/harshita-phulwani/OpenCV",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "Sorting Visualizer",
+    "subtitle": "Algorithm Animation Tool",
+    "description": "Interactive visualization tool animating various sorting algorithms in real-time, making complex CS concepts visually intuitive.",
+    "tags": [
+      "JavaScript",
+      "React",
+      "Algorithms"
+    ],
+    "link": "https://github.com/harshita-phulwani/Sorting-Visualizer",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "YouTube Summarizer",
+    "subtitle": "AI Content Distiller",
+    "description": "AI-powered tool that fetches and summarizes YouTube video transcripts, saving time and helping users extract key insights quickly.",
+    "tags": [
+      "Python",
+      "NLP",
+      "AI",
+      "API Integration"
+    ],
+    "link": "https://github.com/harshita-phulwani/YoutubeSummarizer",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  }
+]

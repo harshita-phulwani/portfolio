@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Azure AI Engineer Associate",
+    "issuer": "Microsoft",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/1x5XwHHPiwO4EHQMjtbPt2mXuR6rmFpA7/view?usp=drive_link",
+    "file": "",
+    "color": "#2DD4BF"
+  },
+  {
+    "name": "Azure DevOps Engineer Expert",
+    "issuer": "Microsoft",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/1hr7fYUjH3M2-w_LH6-1Ml3DfzmYfZ2H-/view?usp=drive_link",
+    "file": "",
+    "color": "#2DD4BF"
+  },
+  {
+    "name": "Azure Data Scientist Associate",
+    "issuer": "Microsoft",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/1CPtYTtnkyc2vm0GqIuaP2Buw1nYG7sTM/view?usp=drive_link",
+    "file": "",
+    "color": "#2DD4BF"
+  },
+  {
+    "name": "Machine Learning with Python",
+    "issuer": "IBM Professional Certification",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/10gZdf7MVYBx2mhQwgfnwzdK8pSenrK76/view?usp=drive_link",
+    "file": "",
+    "color": "#A78BFA"
+  }
+]
