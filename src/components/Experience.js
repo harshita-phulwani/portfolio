@@ -18,6 +18,18 @@ const experiences = [
     ],
     stack: ['Python', 'FastAPI', 'Azure ', 'SQL Server', 'Streamlit', 'Java','C#', 'JavaScript', 'LLMs'],
   },
+  {
+    role: 'Software Engineer',
+    company: 'BlueMango Labs',
+    period: 'January 2024 — December 2024',
+    color: 'var(--accent2)',
+    bullets: [
+      'Delivered a low-latency live-streaming pipeline on LiveKit that handled concurrent viewers at peak load, and made audio and video calls more reliable.',
+      'Integrated REST APIs and a message broker with the app data layer, improving throughput during peak traffic.',
+      'Automated iOS and Android build distribution with Fastlane CI/CD, removing manual handoffs for QA.',
+    ],
+    stack: ['LiveKit', 'REST APIs', 'Message Broker', 'Fastlane', 'CI/CD', 'iOS', 'Android'],
+  },
 ];
 
 export default function Experience() {
@@ -50,13 +62,13 @@ export default function Experience() {
             transition: 'opacity 0.7s ease, transform 0.7s ease',
           }}>
             {/* Tag */}
-            <span style={{
+            {exp.tag && <span style={{
               position: 'absolute', top: -12, right: 32,
               background: exp.color, color: 'var(--navy)',
               fontFamily: 'var(--font-body)', fontSize: 10,
               letterSpacing: '0.15em', textTransform: 'uppercase',
               padding: '4px 14px', borderRadius: 2,
-            }}>{exp.tag}</span>
+            }}>{exp.tag}</span>}
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12, marginBottom: 28 }}>
               <div>

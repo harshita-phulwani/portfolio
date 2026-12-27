@@ -46,6 +46,8 @@ body:has(.admin) { cursor: auto; }
 }
 .admin-field textarea { resize: vertical; }
 .admin-field input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--accent); }
+.admin-choices { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.admin-choices label { display: flex; align-items: center; gap: 8px; }
 .admin-current-file { gap: 16px; font-size: 13px; }
 .admin-current-file a { text-decoration: underline; }
 

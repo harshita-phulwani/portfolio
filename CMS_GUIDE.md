@@ -17,6 +17,9 @@ To change the password, change the variable and redeploy. That also signs out ev
 
 ## Good to know
 
+- **Highlight this project** shows a project as a large card at the top. **Filters** decide which filter
+  buttons it appears under. The list of filters is in `src/content/categories.js`.
+- Work experience is in `src/components/Experience.js`, not in the admin.
 - Files can be up to 4 MB: PDF for the resume; PDF, PNG, JPG or WebP for certificates.
 - The resume is always at `https://<your-site>/harshita-phulwani-resume.pdf`. Uploading a new one
   replaces it. Until you upload one, the site links to the Google Drive file.

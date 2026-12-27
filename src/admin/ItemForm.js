@@ -3,6 +3,7 @@ import { uploadCertificate } from './api';
 
 const toInput = (field, value) => {
   if (field.type === 'tags') return (value || []).join(', ');
+  if (field.type === 'choices') return value || [];
   if (field.type === 'checkbox') return Boolean(value);
   return value ?? field.initial ?? '';
 };
@@ -22,6 +23,18 @@ function Input({ field, value, onChange, chosenFile, onChooseFile }) {
         <select {...common}>
           {field.options.map(([option, label]) => <option key={option} value={option}>{label}</option>)}
         </select>
+      );
+    case 'choices':
+      return (
+        <div className="admin-choices" role="group" aria-label={field.label}>
+          {field.options.map((option) => (
+            <label key={option}>
+              <input type="checkbox" checked={value.includes(option)}
+                onChange={(e) => onChange(e.target.checked ? [...value, option] : value.filter((v) => v !== option))} />
+              {option}
+            </label>
+          ))}
+        </div>
       );
     case 'checkbox':
       return <input id={id} type="checkbox" checked={value} onChange={(e) => onChange(e.target.checked)} />;

@@ -13,7 +13,11 @@
     "paperLink": "https://catalog.lib.kyushu-u.ac.jp/opac_detail_md/?lang=1&amode=MD100000&bibid=7326956",
     "badge": "Research Paper",
     "highlight": true,
-    "color": "#2DD4BF"
+    "color": "#2DD4BF",
+    "categories": [
+      "Machine Learning",
+      "Computer Vision"
+    ]
   },
   {
     "title": "Inclusive Intelligence",
@@ -28,53 +32,444 @@
     "link": "",
     "paperLink": "",
     "badge": "Hackathon Runner-Up",
-    "highlight": false,
-    "color": "#A78BFA"
+    "highlight": true,
+    "color": "#A78BFA",
+    "categories": [
+      "AI & LLMs",
+      "Web & Full Stack"
+    ]
   },
   {
-    "title": "Face Detection",
-    "subtitle": "Real-Time CV System",
-    "description": "Real-time face detection system built with OpenCV and Python, enabling fast and accurate identification across live video streams.",
+    "title": "jobctl",
+    "subtitle": "Job Discovery & Resume Tailoring",
+    "description": "Local-first pipeline that gathers openings from job boards, scores how well each one fits a resume with an LLM, and drafts tailored resumes and outreach for a person to review.",
     "tags": [
-      "OpenCV",
       "Python",
-      "Computer Vision"
+      "FastAPI",
+      "SQLite",
+      "LLM Agents"
     ],
-    "link": "https://github.com/harshita-phulwani/FaceDetection",
+    "categories": [
+      "AI & LLMs",
+      "Web & Full Stack"
+    ],
+    "link": "https://github.com/harshita-phulwani/jobctl",
     "paperLink": "",
     "badge": "",
     "highlight": false,
     "color": "#2DD4BF"
   },
   {
-    "title": "Cars & Pedestrian Detection",
-    "subtitle": "Object Detection Pipeline",
-    "description": "OpenCV-based detection pipeline for identifying vehicles and pedestrians in real-time — useful for smart traffic and safety systems.",
+    "title": "ShopNest",
+    "subtitle": "AI Customer Support Agent",
+    "description": "Support agent that looks up orders, explains policy and starts refunds, built so the language model can never move money. Includes a customer app and a staff console.",
     "tags": [
-      "OpenCV",
-      "Python",
-      "Object Detection"
-    ],
-    "link": "https://github.com/harshita-phulwani/OpenCV",
-    "paperLink": "",
-    "badge": "",
-    "highlight": false,
-    "color": "#A78BFA"
-  },
-  {
-    "title": "Sorting Visualizer",
-    "subtitle": "Algorithm Animation Tool",
-    "description": "Interactive visualization tool animating various sorting algorithms in real-time, making complex CS concepts visually intuitive.",
-    "tags": [
-      "JavaScript",
+      "Java",
+      "Spring Boot",
       "React",
-      "Algorithms"
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL"
     ],
-    "link": "https://github.com/harshita-phulwani/Sorting-Visualizer",
+    "categories": [
+      "AI & LLMs",
+      "Web & Full Stack"
+    ],
+    "link": "https://github.com/harshita-phulwani/shopnest",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "Vaani",
+    "subtitle": "Multilingual Voice Agent",
+    "description": "Voice agent for public services in English, Hindi, Hinglish, Tamil and Bengali. Handles interruptions, switching language mid-call and handing over to a person.",
+    "tags": [
+      "Python",
+      "Conversational AI",
+      "Voice",
+      "Multilingual"
+    ],
+    "categories": [
+      "AI & LLMs"
+    ],
+    "link": "https://github.com/harshita-phulwani/vaani",
     "paperLink": "",
     "badge": "",
     "highlight": false,
     "color": "#2DD4BF"
+  },
+  {
+    "title": "TaintWall",
+    "subtitle": "Security Gateway for AI Agents",
+    "description": "Protects AI agents and MCP servers from prompt injection and data leaks by tracking where data goes, with approvals and a tamper-evident log.",
+    "tags": [
+      "Python",
+      "AI Security",
+      "MCP",
+      "Prompt Injection"
+    ],
+    "categories": [
+      "AI & LLMs",
+      "Developer Tools"
+    ],
+    "link": "https://github.com/harshita-phulwani/taintwall",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "AgentGate",
+    "subtitle": "CI Gate for AI Agents",
+    "description": "Learns regression checks from an agent’s own traces, compares releases statistically, and blocks the ones that really got worse.",
+    "tags": [
+      "Python",
+      "LLM Evaluation",
+      "CI/CD",
+      "LLMOps"
+    ],
+    "categories": [
+      "AI & LLMs",
+      "Developer Tools"
+    ],
+    "link": "https://github.com/harshita-phulwani/agentgate",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "TokenThrift",
+    "subtitle": "LLM Cost-Saving Gateway",
+    "description": "OpenAI-compatible gateway that sends easy prompts to smaller models, retries weak answers on larger ones, and safely reuses answers with a guarded semantic cache.",
+    "tags": [
+      "Python",
+      "LLM Gateway",
+      "Semantic Cache",
+      "Model Routing"
+    ],
+    "categories": [
+      "AI & LLMs",
+      "Developer Tools"
+    ],
+    "link": "https://github.com/harshita-phulwani/tokenthrift",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "PriorAuth Copilot",
+    "subtitle": "Clinical Notes Assistant",
+    "description": "Research demo that checks clinical notes against insurer criteria, cites the exact words behind each answer, and sends every doubt to a person.",
+    "tags": [
+      "Python",
+      "Clinical NLP",
+      "Explainable AI",
+      "Healthcare"
+    ],
+    "categories": [
+      "AI & LLMs"
+    ],
+    "link": "https://github.com/harshita-phulwani/priorauth-copilot",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "Contradict",
+    "subtitle": "Evidence Synthesis Tool",
+    "description": "Finds where research studies contradict each other, separates real conflicts from studies that were too small, grades the evidence and suggests the next study.",
+    "tags": [
+      "Python",
+      "NLP",
+      "Meta-Analysis",
+      "PubMed"
+    ],
+    "categories": [
+      "AI & LLMs",
+      "Machine Learning"
+    ],
+    "link": "https://github.com/harshita-phulwani/contradict",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "LaunderLens",
+    "subtitle": "Money-Laundering Detection",
+    "description": "Finds laundering patterns in transaction graphs, ranks accounts for review, and writes case files that cite every transfer behind a claim.",
+    "tags": [
+      "Python",
+      "Graph Analysis",
+      "Fraud Detection",
+      "FinTech"
+    ],
+    "categories": [
+      "Machine Learning"
+    ],
+    "link": "https://github.com/harshita-phulwani/launderlens",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "TinyExpert",
+    "subtitle": "Tiny On-Device Classifier",
+    "description": "Distills larger text classifiers into a 41 KB model that runs offline on a CPU, with distillation, LoRA and 8-bit quantization written from scratch in NumPy.",
+    "tags": [
+      "Python",
+      "NumPy",
+      "Distillation",
+      "Quantization"
+    ],
+    "categories": [
+      "Machine Learning"
+    ],
+    "link": "https://github.com/harshita-phulwani/tinyexpert",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "BhashaQuant",
+    "subtitle": "Multilingual Compression Checks",
+    "description": "Compares a full and a compressed language model in English, Hindi, Hinglish, Tamil and Bengali, and stops the release if any language got worse.",
+    "tags": [
+      "Python",
+      "Quantization",
+      "llama.cpp",
+      "Multilingual"
+    ],
+    "categories": [
+      "AI & LLMs",
+      "Machine Learning"
+    ],
+    "link": "https://github.com/harshita-phulwani/bhashaquant",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "BoliMeter",
+    "subtitle": "Speech Recognition Monitor",
+    "description": "Estimates how many words a speech recogniser gets wrong in Indian languages without full transcripts, and picks the few clips worth transcribing by hand.",
+    "tags": [
+      "Python",
+      "Speech Recognition",
+      "Whisper",
+      "Indic Languages"
+    ],
+    "categories": [
+      "Machine Learning"
+    ],
+    "link": "https://github.com/harshita-phulwani/bolimeter",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "FlipWarden",
+    "subtitle": "LLM Upgrade Safety Check",
+    "description": "Measures how many answers change when an inference engine or number format is swapped, separates that from everyday noise, and blocks risky releases.",
+    "tags": [
+      "Python",
+      "LLM Inference",
+      "Quantization",
+      "Testing"
+    ],
+    "categories": [
+      "AI & LLMs",
+      "Developer Tools"
+    ],
+    "link": "https://github.com/harshita-phulwani/flipwarden",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "LoRAFerry",
+    "subtitle": "LoRA Adapter Migration",
+    "description": "Works out which customer LoRA adapters survive a base-model upgrade, uses the cheapest fix that passes a test, and rolls back single customers if needed.",
+    "tags": [
+      "Python",
+      "LoRA",
+      "PEFT",
+      "MLOps"
+    ],
+    "categories": [
+      "AI & LLMs",
+      "Machine Learning"
+    ],
+    "link": "https://github.com/harshita-phulwani/loraferry",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "ServeFuzz",
+    "subtitle": "LLM Serving Fuzzer",
+    "description": "Switches on LLM serving optimisations in combination to find wrong answers, then shrinks each one to the smallest request that shows it.",
+    "tags": [
+      "Python",
+      "Fuzzing",
+      "Transformers",
+      "LoRA"
+    ],
+    "categories": [
+      "AI & LLMs",
+      "Developer Tools"
+    ],
+    "link": "https://github.com/harshita-phulwani/servefuzz",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "RowSteward",
+    "subtitle": "Versioned Context for Tabular Models",
+    "description": "Gives the labelled rows behind tabular foundation models what models already have: versions, tests before release, refreshes and rollback.",
+    "tags": [
+      "Python",
+      "TabICL",
+      "Data Quality",
+      "MLOps"
+    ],
+    "categories": [
+      "Machine Learning"
+    ],
+    "link": "https://github.com/harshita-phulwani/rowsteward",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "UnlearnProof",
+    "subtitle": "Verifiable Data Deletion",
+    "description": "Tracks whose data shaped which model, rebuilds only what a person influenced after they withdraw consent, and issues a signed certificate.",
+    "tags": [
+      "Python",
+      "Machine Unlearning",
+      "Privacy",
+      "Data Lineage"
+    ],
+    "categories": [
+      "Machine Learning"
+    ],
+    "link": "https://github.com/harshita-phulwani/unlearnproof",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "ModelQuake",
+    "subtitle": "Model Change Impact Analysis",
+    "description": "Replays recent traffic through everything downstream of a model change, shows which decisions break and by how much, and tests whether a small fix is enough.",
+    "tags": [
+      "Python",
+      "NumPy",
+      "MLOps",
+      "Model Monitoring"
+    ],
+    "categories": [
+      "Machine Learning",
+      "Developer Tools"
+    ],
+    "link": "https://github.com/harshita-phulwani/modelquake",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "LoopScent",
+    "subtitle": "Feedback Loop Detector",
+    "description": "Reads a model’s logs to tell whether it is being trained and graded on data it chose itself, and how strong that loop is.",
+    "tags": [
+      "Python",
+      "Model Monitoring",
+      "Statistics",
+      "MLOps"
+    ],
+    "categories": [
+      "Machine Learning"
+    ],
+    "link": "https://github.com/harshita-phulwani/loopscent",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "SkewStorm",
+    "subtitle": "Feature Store Fuzzer",
+    "description": "Throws thousands of late, repeated and out-of-order events at a feature store to find where training data and live features disagree.",
+    "tags": [
+      "Python",
+      "Feast",
+      "Feature Stores",
+      "Fuzzing"
+    ],
+    "categories": [
+      "Machine Learning",
+      "Developer Tools"
+    ],
+    "link": "https://github.com/harshita-phulwani/skewstorm",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "RootCaused",
+    "subtitle": "Incident Root-Cause Analysis",
+    "description": "Ranks the likely cause of an outage from metrics, logs, deploys and the service map, shows the evidence, and proposes a safe next step.",
+    "tags": [
+      "Python",
+      "AIOps",
+      "Observability",
+      "SRE"
+    ],
+    "categories": [
+      "Developer Tools"
+    ],
+    "link": "https://github.com/harshita-phulwani/rootcaused",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "RelicShift",
+    "subtitle": "COBOL-to-Python Translator",
+    "description": "Turns COBOL into plain Python, then checks that nothing changed with generated inputs, planted bugs and a real COBOL compiler.",
+    "tags": [
+      "Python",
+      "COBOL",
+      "Transpiler",
+      "Differential Testing"
+    ],
+    "categories": [
+      "Developer Tools"
+    ],
+    "link": "https://github.com/harshita-phulwani/relicshift",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
   },
   {
     "title": "YouTube Summarizer",
@@ -90,6 +485,155 @@
     "paperLink": "",
     "badge": "",
     "highlight": false,
+    "color": "#2DD4BF",
+    "categories": [
+      "AI & LLMs",
+      "Web & Full Stack"
+    ]
+  },
+  {
+    "title": "Face Detection",
+    "subtitle": "Real-Time CV System",
+    "description": "Real-time face detection system built with OpenCV and Python, enabling fast and accurate identification across live video streams.",
+    "tags": [
+      "OpenCV",
+      "Python",
+      "Computer Vision"
+    ],
+    "link": "https://github.com/harshita-phulwani/FaceDetection",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA",
+    "categories": [
+      "Computer Vision"
+    ]
+  },
+  {
+    "title": "Cars & Pedestrian Detection",
+    "subtitle": "Object Detection Pipeline",
+    "description": "OpenCV-based detection pipeline for identifying vehicles and pedestrians in real-time — useful for smart traffic and safety systems.",
+    "tags": [
+      "OpenCV",
+      "Python",
+      "Object Detection"
+    ],
+    "link": "https://github.com/harshita-phulwani/OpenCV",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF",
+    "categories": [
+      "Computer Vision"
+    ]
+  },
+  {
+    "title": "Sorting Visualizer",
+    "subtitle": "Algorithm Animation Tool",
+    "description": "Interactive visualization tool animating various sorting algorithms in real-time, making complex CS concepts visually intuitive.",
+    "tags": [
+      "JavaScript",
+      "React",
+      "Algorithms"
+    ],
+    "link": "https://github.com/harshita-phulwani/Sorting-Visualizer",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA",
+    "categories": [
+      "Web & Full Stack"
+    ]
+  },
+  {
+    "title": "Doctor–Patient Matching",
+    "subtitle": "Healthcare Backend",
+    "description": "Registers doctors and patients, then suggests a doctor based on the symptoms the patient entered.",
+    "tags": [
+      "Java",
+      "Spring Boot",
+      "REST API"
+    ],
+    "categories": [
+      "Web & Full Stack"
+    ],
+    "link": "https://github.com/harshita-phulwani/Doctor-Patient",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "Portfolio & Admin",
+    "subtitle": "This Website",
+    "description": "This portfolio, with a password-protected admin for editing projects, certifications and the resume without redeploying.",
+    "tags": [
+      "React",
+      "Netlify Functions",
+      "JavaScript"
+    ],
+    "categories": [
+      "Web & Full Stack"
+    ],
+    "link": "https://github.com/harshita-phulwani/portfolio",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
     "color": "#A78BFA"
+  },
+  {
+    "title": "To-Do App",
+    "subtitle": "Task Manager",
+    "description": "A simple to-do app for adding, completing and deleting tasks, backed by a SQL database.",
+    "tags": [
+      "PHP",
+      "Laravel",
+      "SQL"
+    ],
+    "categories": [
+      "Web & Full Stack"
+    ],
+    "link": "https://github.com/harshita-phulwani/TODO",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
+  },
+  {
+    "title": "International Conference Page",
+    "subtitle": "Event Web Page",
+    "description": "Web page for an international conference, with sections for the latest news, call for papers and registration.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "Bootstrap"
+    ],
+    "categories": [
+      "Web & Full Stack"
+    ],
+    "link": "https://github.com/harshita-phulwani/InternationConf",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#A78BFA"
+  },
+  {
+    "title": "Valentine",
+    "subtitle": "Playful Web Page",
+    "description": "A just-for-fun animated page where the “No” button runs away from the cursor.",
+    "tags": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "categories": [
+      "Web & Full Stack"
+    ],
+    "link": "https://github.com/harshita-phulwani/valentine",
+    "paperLink": "",
+    "badge": "",
+    "highlight": false,
+    "color": "#2DD4BF"
   }
 ]

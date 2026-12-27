@@ -1,3 +1,5 @@
+import { CATEGORIES } from '../content/categories';
+
 const color = {
   name: 'color', label: 'Accent colour', type: 'select', initial: '#2DD4BF',
   options: [['#2DD4BF', 'Teal'], ['#A78BFA', 'Violet']],
@@ -14,11 +16,12 @@ export const collections = {
       { name: 'title', label: 'Title', required: true },
       { name: 'subtitle', label: 'Subtitle', required: true, hint: 'Short line under the title, e.g. Real-Time CV System' },
       { name: 'description', label: 'Description', type: 'textarea', required: true },
+      { name: 'categories', label: 'Filters', type: 'choices', options: CATEGORIES, hint: 'Visitors find the project under each filter you tick' },
       { name: 'tags', label: 'Tags', type: 'tags', hint: 'Separate with commas, e.g. Python, React' },
       { name: 'link', label: 'GitHub link', type: 'url', hint: 'Leave empty to hide the GitHub button' },
       { name: 'paperLink', label: 'Research paper link', type: 'url' },
       { name: 'badge', label: 'Badge', hint: 'Small ribbon on the card, e.g. Hackathon Runner-Up' },
-      { name: 'highlight', label: 'Highlight this project', type: 'checkbox' },
+      { name: 'highlight', label: 'Highlight this project', type: 'checkbox', hint: 'Shows it as a large card at the top, always visible' },
       color,
     ],
   },

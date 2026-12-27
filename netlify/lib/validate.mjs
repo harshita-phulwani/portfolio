@@ -31,11 +31,15 @@ function list(value, label) {
   return value.map((item) => item || {});
 }
 
+const words = (value, label, max) =>
+  (Array.isArray(value) ? value : []).slice(0, max).map((w) => text(w, label, { max: 60 })).filter(Boolean);
+
 const project = (p) => ({
   title: text(p.title, 'Title', { required: true }),
   subtitle: text(p.subtitle, 'Subtitle', { required: true }),
   description: text(p.description, 'Description', { required: true, max: 2000 }),
-  tags: (Array.isArray(p.tags) ? p.tags : []).slice(0, 30).map((t) => text(t, 'Tag', { max: 60 })).filter(Boolean),
+  categories: words(p.categories, 'Filter', 10),
+  tags: words(p.tags, 'Tag', 30),
   link: link(p.link, 'GitHub link'),
   paperLink: link(p.paperLink, 'Research paper link'),
   badge: text(p.badge, 'Badge', { max: 60 }),
