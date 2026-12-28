@@ -26,6 +26,14 @@ The chat answers from your resume facts, projects and certifications.
   plan, with no payment method. Without a key, or when the free daily limit is used up, the chat uses its
   built-in answers.
 
+## Certificates folder
+
+Add a certificate PDF to the `certificates/` folder on GitHub and it appears on the website within about 10
+minutes, without a deploy. `certificates/README.md` has the steps.
+
+- A GitHub Action (`.github/workflows/certificates.yml`) reads each file and updates `certificates/index.json`.
+- The website adds anything in that index that isn't already in the admin's list. The admin's version always wins.
+
 ## Good to know
 
 - **Highlight this project** shows a project as a large card at the top. **Filters** decide which filter

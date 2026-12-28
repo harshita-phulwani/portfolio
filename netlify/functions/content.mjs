@@ -1,8 +1,9 @@
 // Public: the content shown on the website.
+import { withFolder } from '../lib/certificates.mjs';
 import { readContent } from '../lib/store.mjs';
 
 export default async () => {
-  const { version, ...content } = await readContent();
+  const { version, ...content } = await withFolder(await readContent());
   return Response.json(content, {
     headers: {
       'Cache-Control': 'public, max-age=0, must-revalidate',

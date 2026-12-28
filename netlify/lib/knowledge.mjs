@@ -91,7 +91,7 @@ export function buildChunks(content) {
   const projects = content?.projects ?? defaultProjects;
   const certifications = content?.certifications ?? defaultCertifications;
 
-  const certNames = certifications.map((c) => `${c.name} (${c.issuer}${c.status === 'Active' ? '' : `, ${c.status}`})`);
+  const certNames = certifications.map((c) => `${c.name} (${[c.issuer, c.status !== 'Active' && c.status].filter(Boolean).join(', ') || c.status})`);
   const groups = {};
   projects.forEach((p) => (p.categories || []).forEach((c) => { (groups[c] ||= []).push(p.title); }));
   const highlights = projects.filter((p) => p.highlight).map((p) => p.title);

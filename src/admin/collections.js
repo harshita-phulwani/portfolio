@@ -27,6 +27,7 @@ export const collections = {
   },
   certifications: {
     label: 'Certifications',
+    note: 'Certificates in the certificates folder on GitHub show on the website by themselves. Add one here only to change its details or order. To remove one, also delete its file on GitHub.',
     singular: 'certification',
     titleField: 'name',
     subtitleField: 'issuer',

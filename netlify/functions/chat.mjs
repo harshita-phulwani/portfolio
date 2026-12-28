@@ -1,5 +1,6 @@
 // Public: answers visitors' questions about Harshita (retrieval-augmented generation).
 import { isSameOrigin, json } from '../lib/auth.mjs';
+import { withFolder } from '../lib/certificates.mjs';
 import { buildChunks, EMAIL } from '../lib/knowledge.mjs';
 import { answerDirectly, search, sourcesFor } from '../lib/retrieve.mjs';
 import { readContent } from '../lib/store.mjs';
@@ -56,7 +57,7 @@ export default async (req) => {
     .filter((m) => typeof m?.text === 'string' && ['user', 'assistant'].includes(m.role))
     .map((m) => ({ role: m.role, text: m.text.slice(0, 600) }));
 
-  const chunks = buildChunks(await readContent().catch(() => null));
+  const chunks = buildChunks(await readContent().then(withFolder).catch(() => null));
   const found = search(chunks, question, history);
 
   let answer = null;

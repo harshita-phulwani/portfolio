@@ -181,6 +181,7 @@ export default function Admin() {
             <button type="button" className="admin-primary" onClick={() => { setEditing({ index: null }); setMessage(null); }}>
               Add {collection.singular}
             </button>
+            {collection.note && <p className="admin-note">{collection.note}</p>}
             {items.length === 0 && <p>Nothing here yet.</p>}
             {items.map((item, i) => (
               <div key={`${i}-${item[collection.titleField]}`} className="admin-row">

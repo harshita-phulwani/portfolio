@@ -53,6 +53,7 @@ body:has(.admin) { cursor: auto; }
 
 .admin-message { border: 1px solid var(--accent); border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 13px; }
 .admin-message.error { border-color: #FCA5A5; color: #FCA5A5; }
+.admin-note { max-width: 640px; margin: 12px 0; color: var(--text-dim); font-size: 13px; }
 
 /* Touchscreens: comfortable buttons, and 16px inputs so iPhones don't zoom in while typing. */
 @media (pointer: coarse) {

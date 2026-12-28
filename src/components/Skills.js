@@ -52,7 +52,7 @@ export default function Skills() {
             const proof = c.file || c.link;
             return (
               <Reveal
-                key={c.name}
+                key={`${c.issuer}:${c.name}`}
                 as={proof ? 'a' : 'div'}
                 {...(proof && { href: proof, target: '_blank', rel: 'noreferrer', 'data-see': 'certificate' })}
                 className="cert-card"

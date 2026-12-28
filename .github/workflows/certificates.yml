@@ -1,0 +1,37 @@
+# When a file in certificates/ changes, read it and update index.json and README.md.
+# The website reads index.json, so new certificates appear without a new deploy.
+name: Certificates
+
+on:
+  push:
+    branches: [main]
+    paths: ['certificates/**', '.github/certificates.py', '.github/workflows/certificates.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: certificates
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          sparse-checkout: |
+            certificates
+            .github
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - run: python3 .github/certificates.py certificates
+      - name: Save the index
+        run: |
+          git add certificates
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update the certificate index'
+          git pull --rebase
+          git push

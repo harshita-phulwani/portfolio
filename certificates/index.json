@@ -1,0 +1,101 @@
+[
+  {
+    "name": "AWS Certified Machine Learning Engineer - Associate",
+    "issuer": "Amazon Web Services",
+    "earned": "2026-11-12",
+    "expires": "2029-11-12",
+    "verify": "https://aws.amazon.com/verification",
+    "file": "aws-machine-learning-engineer-associate.pdf",
+    "sha": "11259f41c9baf1d7"
+  },
+  {
+    "name": "AWS Certified Cloud Practitioner",
+    "issuer": "Amazon Web Services",
+    "earned": "2026-07-18",
+    "expires": "2029-07-18",
+    "verify": "https://aws.amazon.com/verification",
+    "file": "aws-cloud-practitioner.pdf",
+    "sha": "404856d572a05f89"
+  },
+  {
+    "name": "AWS Certified Generative AI Developer - Professional",
+    "issuer": "Amazon Web Services",
+    "earned": "2026-06-28",
+    "expires": "2029-06-28",
+    "verify": "https://aws.amazon.com/verification",
+    "file": "aws-generative-ai-developer-professional.pdf",
+    "sha": "f845f7800665a327"
+  },
+  {
+    "name": "DevOps Engineer Expert",
+    "issuer": "Microsoft",
+    "earned": "2026-06-11",
+    "expires": "2027-06-11",
+    "verify": "https://learn.microsoft.com/en-us/users/harshitaphulwani-9914/credentials/certification/devops-engineer",
+    "file": "microsoft-devops-engineer-expert.pdf",
+    "sha": "fb4bbc1f7b27e6f3"
+  },
+  {
+    "name": "Azure Solutions Architect Expert",
+    "issuer": "Microsoft",
+    "earned": "2026-06-10",
+    "expires": "2027-06-10",
+    "verify": "https://learn.microsoft.com/en-us/users/harshitaphulwani-9914/credentials/certification/azure-solutions-architect",
+    "file": "microsoft-azure-solutions-architect-expert.pdf",
+    "sha": "12ba62f6ce2d458c"
+  },
+  {
+    "name": "Azure Administrator Associate",
+    "issuer": "Microsoft",
+    "earned": "2026-06-03",
+    "expires": "2027-06-03",
+    "verify": "https://learn.microsoft.com/en-us/users/harshitaphulwani-9914/credentials/certification/azure-administrator",
+    "file": "microsoft-azure-administrator-associate.pdf",
+    "sha": "780af9ced272a589"
+  },
+  {
+    "name": "Azure Data Scientist Associate",
+    "issuer": "Microsoft",
+    "earned": "2026-06-02",
+    "expires": "2027-06-02",
+    "verify": "https://learn.microsoft.com/en-us/users/harshitaphulwani-9914/credentials/certification/azure-data-scientist",
+    "file": "microsoft-azure-data-scientist-associate.pdf",
+    "sha": "ffdf82b1e86bed44"
+  },
+  {
+    "name": "AWS Certified Solutions Architect - Associate",
+    "issuer": "Amazon Web Services",
+    "earned": "2026-05-30",
+    "expires": "2029-05-30",
+    "verify": "https://aws.amazon.com/verification",
+    "file": "aws-solutions-architect-associate.pdf",
+    "sha": "d0241c4486514161"
+  },
+  {
+    "name": "Azure AI Engineer Associate",
+    "issuer": "Microsoft",
+    "earned": "2026-05-23",
+    "expires": "2027-05-23",
+    "verify": "https://learn.microsoft.com/en-us/users/harshitaphulwani-9914/credentials/certification/azure-ai-engineer",
+    "file": "microsoft-azure-ai-engineer-associate.pdf",
+    "sha": "40860121447e0398"
+  },
+  {
+    "name": "AWS Certified AI Practitioner",
+    "issuer": "Amazon Web Services",
+    "earned": "2026-05-16",
+    "expires": "2029-05-16",
+    "verify": "https://aws.amazon.com/verification",
+    "file": "aws-ai-practitioner.pdf",
+    "sha": "eb14e365ba99a52b"
+  },
+  {
+    "name": "Machine Learning with Python",
+    "issuer": "IBM / Cognitive Class",
+    "earned": "2025-03-31",
+    "expires": "",
+    "verify": "https://courses.cognitiveclass.ai/certificates/7e169ff4965a42499739081cadacd978",
+    "file": "ibm-machine-learning-with-python.pdf",
+    "sha": "17a04014f856b549"
+  }
+]
