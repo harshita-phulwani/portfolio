@@ -4,7 +4,7 @@
 import defaultProjects from '../../src/content/projects.json' with { type: 'json' };
 import defaultCertifications from '../../src/content/certifications.json' with { type: 'json' };
 
-export const EMAIL = 'phulwaniharshi@gmail.com';
+export const EMAIL = 'phulwani.harshita.hp@gmail.com';
 
 export const SKILLS = [
   'Python', 'Java', 'C#', '.NET', 'C++', 'JavaScript', 'TypeScript', 'SQL', 'NoSQL',

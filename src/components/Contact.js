@@ -19,7 +19,7 @@ const IconDrive = () => (
 );
 
 const links = [
-  { label: 'Email', value: 'phulwaniharshi@gmail.com', href: 'mailto:phulwaniharshi@gmail.com', icon: <IconMail /> },
+  { label: 'Email', value: 'phulwani.harshita.hp@gmail.com', href: 'mailto:phulwani.harshita.hp@gmail.com', icon: <IconMail /> },
   { label: 'LinkedIn', value: 'linkedin.com/in/harshita-phulwani', href: 'https://www.linkedin.com/in/harshita-phulwani', icon: <IconLinkedin /> },
   { label: 'GitHub', value: 'github.com/harshita-phulwani', href: 'https://github.com/harshita-phulwani', icon: <IconGithub /> },
   { label: 'Resume', value: 'Download Resume', icon: <IconDrive /> },
@@ -38,7 +38,7 @@ export default function Contact() {
           If it’s AI, systems, or cool tech — I’m in. You made it to the end, so one of us is already
           interested. Write to me before someone else does.
         </p>
-        <a className="button-main big" href="mailto:phulwaniharshi@gmail.com?subject=I%20saw%20your%20portfolio" data-dilate data-see="great choice">
+        <a className="button-main big" href="mailto:phulwani.harshita.hp@gmail.com?subject=I%20saw%20your%20portfolio" data-dilate data-see="great choice">
           Email me first
         </a>
 
