@@ -3,6 +3,8 @@
   # created on Windows and does not run on Netlify's Linux machines.
   command = "npm ci && npm run build"
   publish = "build"
+  # Skip the build when only certificates/ changed since the last one (exit 0 = skip).
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)certificates'"
 
 [build.environment]
   NODE_VERSION = "22"
