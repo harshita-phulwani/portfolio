@@ -34,6 +34,7 @@ async function upload(path, method, file) {
 export const signIn = (password) => send('session', 'POST', { password });
 export const signOut = () => request('session', { method: 'DELETE' });
 export const loadContent = () => request('content');
+export const loadViews = () => request('views');
 export const saveContent = (content) => send('content', 'PUT', content);
 export const uploadCertificate = (file) => upload('files', 'POST', file);
 export const replaceResume = (file) => upload('resume', 'PUT', file);

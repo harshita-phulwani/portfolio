@@ -5,6 +5,8 @@ import { collections } from './collections';
 import ConfirmButton from './ConfirmButton';
 import ItemForm from './ItemForm';
 import ResumePanel from './ResumePanel';
+import ViewsPanel from './ViewsPanel';
+import { ignoreThisBrowser } from '../countVisit';
 import './admin.css';
 
 const LIVE_NOTE = 'Your website updates within about a minute.';
@@ -55,6 +57,7 @@ export default function Admin() {
     setMessage(null);
     try {
       const next = await action();
+      ignoreThisBrowser(); // signed in, so this is the owner and not a visitor
       setContent({
         ...next,
         projects: next.projects ?? defaults.projects,
@@ -76,10 +79,12 @@ export default function Admin() {
     run(api.loadContent);
   }, [run]);
 
+  const askToSignIn = useCallback(() => setNeedsLogin(true), []);
+
   const signedIn = () => {
     setNeedsLogin(false);
     // After an expired session, keep what was being edited.
-    if (content) setMessage({ text: 'Signed in again. Please save once more.' });
+    if (content) setMessage(tab === 'views' ? null : { text: 'Signed in again. Please save once more.' });
     else run(api.loadContent);
   };
 
@@ -145,7 +150,7 @@ export default function Admin() {
         </header>
 
         <nav aria-label="Sections">
-          {[...Object.entries(collections).map(([name, c]) => [name, c.label]), ['resume', 'Resume']].map(([name, label]) => (
+          {[...Object.entries(collections).map(([name, c]) => [name, c.label]), ['resume', 'Resume'], ['views', 'Views']].map(([name, label]) => (
             <button key={name} type="button" aria-current={tab === name ? 'page' : undefined} onClick={() => openTab(name)}>
               {label}
             </button>
@@ -156,6 +161,8 @@ export default function Admin() {
           {busy && <p className="admin-message">Saving…</p>}
           {message && <p className={`admin-message ${message.error ? 'error' : ''}`}>{message.text}</p>}
         </div>
+
+        {content && !needsLogin && tab === 'views' && <ViewsPanel onSignedOut={askToSignIn} />}
 
         {content && tab === 'resume' && (
           <ResumePanel
