@@ -61,6 +61,19 @@ export default function Navbar() {
     };
   }, []);
 
+  // Links such as #contact scroll to their section, then leave the address. Otherwise it would
+  // still say #contact after the visitor has scrolled somewhere else.
+  useEffect(() => {
+    const { hash, pathname, search } = window.location;
+    const clearHash = () => {
+      if (window.location.hash) window.history.replaceState(null, '', pathname + search);
+    };
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+    clearHash();
+    window.addEventListener('hashchange', clearHash);
+    return () => window.removeEventListener('hashchange', clearHash);
+  }, []);
+
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
