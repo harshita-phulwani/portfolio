@@ -33,7 +33,7 @@ export default function Contact() {
   const inView = useInView(ref);
 
   return (
-    <section id="contact" className="section" style={{ paddingBottom: 80, overflow: 'hidden' }}>
+    <section id="contact" className="section" style={{ paddingBottom: 100, overflow: 'hidden' }}>
       <style>{`
         @keyframes rotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
         .contact-link { transition: all 0.25s ease; color: var(--text); }

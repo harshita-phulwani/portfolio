@@ -15,6 +15,17 @@ within about a minute. Nothing is rebuilt or redeployed.
 
 To change the password, change the variable and redeploy. That also signs out every device.
 
+## Chatbot
+
+The chat answers from your resume facts, projects and certifications.
+
+- **Projects and certifications** you change in the admin are picked up automatically.
+- **Resume facts** (jobs, education, skills) are in `netlify/lib/knowledge.mjs`. Uploading a new PDF does not
+  change them. Only add things that may be public.
+- **AI answers** need a free key from console.groq.com, saved in Netlify as `GROQ_API_KEY`. Stay on Groq's Free
+  plan, with no payment method. Without a key, or when the free daily limit is used up, the chat uses its
+  built-in answers.
+
 ## Good to know
 
 - **Highlight this project** shows a project as a large card at the top. **Filters** decide which filter

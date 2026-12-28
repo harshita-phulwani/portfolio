@@ -6,6 +6,7 @@ import Projects from './components/Projects';
 import Skills from './components/Skills';
 import Education from './components/Education';
 import Contact from './components/Contact';
+import Chat from './components/Chat';
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Education />
         <Contact />
       </main>
+      <Chat />
     </>
   );
 }
