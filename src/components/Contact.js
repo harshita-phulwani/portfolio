@@ -1,6 +1,4 @@
-import { useRef } from 'react';
-import useInView from '../useInView';
-import { SectionLabel, sectionTitle } from './Experience';
+import { Reveal, SectionTitle } from './Reveal';
 import { useContent } from '../content';
 
 // Minimal SVG Icons as Components for a clean "Outline" look
@@ -29,102 +27,45 @@ const links = [
 
 export default function Contact() {
   const { resumeUrl } = useContent();
-  const ref = useRef(null);
-  const inView = useInView(ref);
 
   return (
-    <section id="contact" className="section" style={{ paddingBottom: 100, overflow: 'hidden' }}>
-      <style>{`
-        @keyframes rotate { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-        .contact-link { transition: all 0.25s ease; color: var(--text); }
-        .contact-link:hover { transform: translateY(-4px) !important; border-color: rgba(45,212,191,0.55) !important; background: rgba(45,212,191,0.08) !important; color: #2DD4BF; }
-      `}</style>
+    <section id="contact" className="section contact">
+      <div data-eye className="eye-spot" aria-hidden="true" />
 
-      {/* Decorative rotating ring */}
-      <div style={{
-        position: 'absolute', right: -120, top: '50%', transform: 'translateY(-50%)',
-        width: 500, height: 500,
-        borderRadius: '50%',
-        border: '1px solid rgba(45,212,191,0.18)',
-        animation: 'rotate 30s linear infinite',
-      }}>
-        <div style={{
-          position: 'absolute', top: '10%', left: '50%',
-          width: 6, height: 6, borderRadius: '50%',
-          background: 'var(--accent)', marginLeft: -3,
-        }} />
-      </div>
-      
-      <div style={{
-        position: 'absolute', right: -60, top: '50%', transform: 'translateY(-50%)',
-        width: 350, height: 350,
-        borderRadius: '50%',
-        border: '1px solid rgba(167,139,250,0.18)',
-        animation: 'rotate 20s linear infinite reverse',
-      }} />
-
-      <div ref={ref} style={{ maxWidth: 700, margin: '0 auto', position: 'relative', zIndex: 1 }}>
-        <SectionLabel label="Contact" inView={inView} />
-        <h2 style={{ ...sectionTitle, marginBottom: 16 }}>Let's build something great</h2>
-        <p style={{
-          color: 'var(--text-dim)', fontSize: 15, marginBottom: 60,
-          lineHeight: 1.8, maxWidth: 500,
-          opacity: inView ? 1 : 0,
-          transition: 'opacity 0.6s ease 0.2s',
-        }}>
-          If it’s AI, systems, or cool tech — I’m in.
-You know where to find me!
+      <div className="contact-body">
+        <SectionTitle tag="you, about to reach out">Let's build something great</SectionTitle>
+        <p className="contact-text clear">
+          If it’s AI, systems, or cool tech — I’m in. You made it to the end, so one of us is already
+          interested. Write to me before someone else does.
         </p>
+        <a className="button-main big" href="mailto:phulwaniharshi@gmail.com?subject=I%20saw%20your%20portfolio" data-dilate data-see="great choice">
+          Email me first
+        </a>
 
-        <div className="contact-links" style={{ marginBottom: 60 }}>
+        <div className="contact-links">
           {links.map((l, i) => (
-            <a key={i} href={l.href || resumeUrl} target={l.href?.startsWith('mailto:') ? undefined : '_blank'} rel="noreferrer"
+            <Reveal
+              key={l.label}
+              as="a"
               className="contact-link"
-              style={{
-                display: 'flex', alignItems: 'center', gap: 16,
-                padding: '20px 24px',
-                border: '1px solid var(--border2)',
-                borderRadius: 8,
-                background: 'var(--surface)',
-                textDecoration: 'none',
-                opacity: inView ? 1 : 0,
-                transform: inView ? 'none' : 'translateY(20px)',
-                transition: `opacity 0.6s ease ${0.1 * i + 0.3}s, transform 0.6s ease ${0.1 * i + 0.3}s, border-color 0.25s, background 0.25s`,
-                height: '100%',
-                width: '100%',
-                boxSizing: 'border-box',
-              }}>
-              <span style={{ 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center',
-                color: 'inherit' 
-              }}>
-                {l.icon}
+              delay={(i % 2) * 0.08}
+              href={l.href || resumeUrl}
+              target={l.href?.startsWith('mailto:') ? undefined : '_blank'}
+              rel="noreferrer"
+            >
+              {l.icon}
+              <span>
+                <small>{l.label}</small>
+                {l.value}
               </span>
-              <div style={{ minWidth: 0, overflowWrap: 'anywhere' }}>
-                <div style={{ fontSize: 10, color: 'var(--text-dimmer)', letterSpacing: '0.15em', textTransform: 'uppercase', fontFamily: 'var(--font-body)', marginBottom: 3 }}>{l.label}</div>
-                <div style={{ fontSize: 13, color: 'var(--text)', fontFamily: 'var(--font-body)' }}>{l.value}</div>
-              </div>
-            </a>
+            </Reveal>
           ))}
         </div>
 
-        {/* Footer */}
-        <div style={{
-          borderTop: '1px solid var(--border2)',
-          paddingTop: 32,
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center',
-          flexWrap: 'wrap', gap: 12,
-          opacity: inView ? 1 : 0,
-          transition: 'opacity 0.6s ease 0.7s',
-        }}>
-          <span style={{ color: 'var(--text-dimmer)', fontSize: 14, fontFamily: 'var(--font-body)' }}>
-Curious? Reach out.          </span>
-          <span style={{ color: 'var(--text-dimmer)', fontSize: 10, fontFamily: 'var(--font-body)' }}>
-            © 2026 Harshita Phulwani
-          </span>
-        </div>
+        <footer>
+          <span>Curious? Reach out.</span>
+          <span>© 2026 Harshita Phulwani</span>
+        </footer>
       </div>
     </section>
   );

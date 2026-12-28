@@ -1,5 +1,4 @@
-import { useRef } from 'react';
-import useInView from '../useInView';
+import { Reveal, SectionTitle } from './Reveal';
 
 const experiences = [
   {
@@ -32,33 +31,17 @@ const experiences = [
 ];
 
 export default function Experience() {
-  const ref = useRef(null);
-  const inView = useInView(ref);
-
   return (
     <section id="experience" className="section">
-      <style>{`
-        @keyframes slideIn { from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:translateX(0)} }
-        .exp-card { transition: border-color 0.3s, box-shadow 0.3s; }
-        .exp-card:hover { border-color: rgba(45,212,191,0.45) !important; box-shadow: 0 0 60px rgba(45,212,191,0.1) !important; }
-        .stack-tag { transition: all 0.2s; }
-        .stack-tag:hover { background: rgba(45,212,191,0.16) !important; color: #2DD4BF !important; }
-      `}</style>
-
-      <div ref={ref} style={{ maxWidth: 900, margin: '0 auto' }}>
-        <SectionLabel label="Experience" inView={inView} />
-        <h2 style={sectionTitle}>Where I've built things</h2>
+      <div style={{ maxWidth: 900, margin: '0 auto' }}>
+        <SectionTitle tag="experience">Where I've built things</SectionTitle>
 
         {experiences.map((exp, i) => (
-          <div key={i} className="exp-card" style={{
-            position: 'relative',
+          <Reveal key={i} className="exp-card" style={{
             border: '1px solid var(--border)',
             borderRadius: 12,
             background: 'var(--surface)',
             marginTop: 48,
-            opacity: inView ? 1 : 0,
-            transform: inView ? 'none' : 'translateY(20px)',
-            transition: 'opacity 0.7s ease, transform 0.7s ease',
           }}>
             {/* Tag */}
             {exp.tag && <span style={{
@@ -90,37 +73,17 @@ export default function Experience() {
               {exp.stack.map(s => (
                 <span key={s} className="stack-tag" style={{
                   padding: '4px 12px', borderRadius: 2,
-                  border: '1px solid rgba(45,212,191,0.22)',
+                  border: '1px solid var(--border)',
                   color: 'var(--text-dimmer)', fontSize: 11,
                   letterSpacing: '0.08em', fontFamily: 'var(--font-body)',
                   background: 'transparent',
                 }}>{s}</span>
               ))}
             </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>
   );
 }
 
-export function SectionLabel({ label, inView }) {
-  return (
-    <div style={{
-      fontFamily: 'var(--font-body)', fontSize: 11,
-      letterSpacing: '0.2em', textTransform: 'uppercase',
-      color: 'var(--accent)', marginBottom: 20,
-      opacity: inView ? 1 : 0,
-      transition: 'opacity 0.5s ease 0.1s',
-    }}>{label}</div>
-  );
-}
-
-export const sectionTitle = {
-  fontFamily: 'var(--font-display)',
-  fontSize: 'clamp(32px, 5vw, 52px)',
-  fontWeight: 800,
-  letterSpacing: '-0.03em',
-  lineHeight: 1.1,
-  color: 'var(--text)',
-};

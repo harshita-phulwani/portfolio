@@ -1,58 +1,59 @@
 import { useEffect, useRef } from 'react';
 
-const styles = {
-  outer: {
-    position: 'fixed',
-    top: 0, left: 0,
-    width: 32, height: 32,
-    borderRadius: '50%',
-    border: '1.5px solid rgba(45,212,191,0.8)',
-    opacity: 0,
-    pointerEvents: 'none',
-    zIndex: 99999,
-    transform: 'translate(-50%,-50%)',
-    transition: 'transform 0.12s ease, opacity 0.2s',
-    mixBlendMode: 'exclusion',
-  },
-  inner: {
-    position: 'fixed',
-    top: 0, left: 0,
-    width: 6, height: 6,
-    borderRadius: '50%',
-    background: 'var(--accent)',
-    opacity: 0,
-    pointerEvents: 'none',
-    zIndex: 99999,
-    transform: 'translate(-50%,-50%)',
-    transition: 'transform 0.04s ease',
-  }
-};
+const TARGETS = 'a, button, input, .proj-card';
 
+function describe(el) {
+  if (!el) return '';
+  if (el.dataset.see) return el.dataset.see;
+  if (el.matches('.proj-card')) return 'project';
+  if (el.matches('input')) return 'text';
+  return el.matches('a') ? 'link' : 'button';
+}
+
+// A detection frame that locks on to whatever the mouse touches.
 export default function Cursor() {
-  const outerRef = useRef(null);
-  const innerRef = useRef(null);
+  const frameRef = useRef(null);
+  const dotRef = useRef(null);
+  const tagRef = useRef(null);
 
   useEffect(() => {
-    const move = (e) => {
-      // Hidden until the mouse moves, so it doesn't sit in the corner.
-      [outerRef, innerRef].forEach((r) => { if (r.current) r.current.style.opacity = 1; });
-      if (outerRef.current) {
-        outerRef.current.style.left = e.clientX + 'px';
-        outerRef.current.style.top = e.clientY + 'px';
-      }
-      if (innerRef.current) {
-        innerRef.current.style.left = e.clientX + 'px';
-        innerRef.current.style.top = e.clientY + 'px';
-      }
+    const frame = frameRef.current; const dot = dotRef.current;
+    let x = -1; let y = -1; let queued = 0;
+
+    const update = () => {
+      queued = 0;
+      if (x < 0) return;
+      const under = document.elementFromPoint(x, y);
+      const target = under?.closest(TARGETS);
+      const box = target?.getBoundingClientRect();
+      const size = box ? [box.left - 6, box.top - 6, box.width + 12, box.height + 12] : [x - 18, y - 18, 36, 36];
+      const label = describe(target) || (under?.closest('.hero') ? 'visitor' : '');
+      dot.style.transform = `translate(${x - 3}px, ${y - 3}px)`;
+      frame.style.transform = `translate(${size[0]}px, ${size[1]}px)`;
+      frame.style.width = `${size[2]}px`;
+      frame.style.height = `${size[3]}px`;
+      tagRef.current.textContent = label;
+      frame.style.opacity = 1; dot.style.opacity = 1;
     };
-    window.addEventListener('mousemove', move);
-    return () => window.removeEventListener('mousemove', move);
+    const queue = () => { queued ||= requestAnimationFrame(update); };
+    const move = (e) => { if (e.pointerType === 'mouse') { x = e.clientX; y = e.clientY; queue(); } };
+    const leave = () => { frame.style.opacity = 0; dot.style.opacity = 0; };
+
+    window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('scroll', queue, { passive: true });
+    document.documentElement.addEventListener('mouseleave', leave);
+    return () => {
+      cancelAnimationFrame(queued);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('scroll', queue);
+      document.documentElement.removeEventListener('mouseleave', leave);
+    };
   }, []);
 
   return (
-    <>
-      <div ref={outerRef} className="cursor" style={styles.outer} />
-      <div ref={innerRef} className="cursor" style={styles.inner} />
-    </>
+    <div aria-hidden="true">
+      <div ref={frameRef} className="cursor cursor-frame corners"><span ref={tagRef} /></div>
+      <div ref={dotRef} className="cursor cursor-dot" />
+    </div>
   );
 }

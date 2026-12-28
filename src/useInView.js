@@ -5,7 +5,12 @@ import { useEffect, useState } from 'react';
 export default function useInView(ref) {
   const [inView, setInView] = useState(false);
   useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true); }, { rootMargin: '0px 0px -12% 0px' });
+    const obs = new IntersectionObserver((entries) => {
+      // Several updates can arrive together, so check them all.
+      if (!entries.some((e) => e.isIntersecting)) return;
+      setInView(true);
+      obs.disconnect();
+    }, { rootMargin: '0px 0px -12% 0px' });
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
   }, [ref]);

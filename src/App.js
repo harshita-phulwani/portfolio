@@ -1,3 +1,5 @@
+import Vision from './vision/Vision';
+import { useContent } from './content';
 import Cursor from './components/Cursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -9,8 +11,10 @@ import Contact from './components/Contact';
 import Chat from './components/Chat';
 
 export default function App() {
+  const { projects } = useContent();
   return (
     <>
+      <Vision projectCount={projects.length} />
       <Cursor />
       <Navbar />
       <main>
@@ -18,7 +22,6 @@ export default function App() {
         <Experience />
         <Skills />
         <Projects />
-        
         <Education />
         <Contact />
       </main>

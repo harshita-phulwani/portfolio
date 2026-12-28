@@ -1,196 +1,71 @@
-import { useRef } from 'react';
-import useInView from '../useInView';
-import { SectionLabel, sectionTitle } from './Experience';
+import { Reveal, SectionTitle } from './Reveal';
 import { useContent } from '../content';
 
 const skillGroups = [
   {
     label: 'Core Programming',
-    color: '#2DD4BF',
+    color: 'var(--teal-rgb)',
     skills: ['Python', 'Java','JavaScript', 'React JS','SQL', 'NoSQL', 'C#', 'OOP', 'Data Structures & Algorithms'],
   },
   {
     label: 'AI & LLMs',
-    color: '#A78BFA',
+    color: 'var(--violet-rgb)',
     skills: ['OpenAI GPT-4', 'GitHub Copilot', 'Claude Sonnet', 'Gemini', 'Ollama','Hugging Face', 'LLM Prompt Engineering', 'Machine Learning', 'Computer Vision'],
   },
   {
     label: 'Cloud & Databases',
-    color: '#2DD4BF',
+    color: 'var(--teal-rgb)',
     skills: ['Azure', 'AWS', 'SQL Server', 'MySQL', 'MongoDB', 'Firebase'],
   },
   {
     label: 'Developer Tools',
-    color: '#A78BFA',
+    color: 'var(--violet-rgb)',
     skills: ['GitHub', 'Git', 'Postman', 'JIRA', 'VS Code', 'Visual Studio', 'Streamlit'],
   },
 ];
 
+const rgb = (color) => (color === '#2DD4BF' ? 'var(--teal-rgb)' : 'var(--violet-rgb)');
+const icon = (issuer) => (issuer.includes('Microsoft') ? '🔷' : issuer.includes('IBM') ? '🟦' : '⭐');
+
 export default function Skills() {
   const { certifications } = useContent();
-  const ref = useRef(null);
-  const inView = useInView(ref);
 
   return (
     <section id="skills" className="section">
-      <style>{`
-        .skill-pill { transition: all 0.2s; }
-        .skill-pill:hover { transform: translateY(-2px); }
-      `}</style>
+      <div style={{ maxWidth: 1000, margin: '0 auto' }}>
+        <SectionTitle tag="skills">My toolkit</SectionTitle>
 
-      <div ref={ref} style={{ maxWidth: 1000, margin: '0 auto' }}>
-        <SectionLabel label="Skills" inView={inView} />
-        <h2 style={{ ...sectionTitle, marginBottom: 60 }}>My toolkit</h2>
-
-        <div className="skill-groups" style={{ marginBottom: 64 }}>
+        <div className="skill-groups" style={{ margin: '60px 0 64px' }}>
           {skillGroups.map((group, i) => (
-            <div key={i} className="card" style={{
-              border: '1px solid var(--border2)',
-              borderRadius: 12,
-              background: 'var(--surface)',
-              opacity: inView ? 1 : 0,
-              transform: inView ? 'none' : 'translateY(20px)',
-              transition: `opacity 0.6s ease ${0.1 * i}s, transform 0.6s ease ${0.1 * i}s`,
-            }}>
-              <div style={{
-                fontFamily: 'var(--font-body)', fontSize: 10,
-                letterSpacing: '0.18em', textTransform: 'uppercase',
-                color: group.color, marginBottom: 20,
-                display: 'flex', alignItems: 'center', gap: 8,
-              }}>
-                <span style={{ display: 'inline-block', width: 16, height: 1.5, background: group.color }} />
-                {group.label}
+            <Reveal key={group.label} className="skill-group card" delay={(i % 2) * 0.1} style={{ '--c': group.color }}>
+              <h3>{group.label}</h3>
+              <div className="skill-pills">
+                {group.skills.map((s) => <span key={s}>{s}</span>)}
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-                {group.skills.map(s => (
-                  <span key={s} className="skill-pill" style={{
-                    padding: '6px 14px',
-                    fontSize: 12,
-                    fontFamily: 'var(--font-body)',
-                    borderRadius: 4,
-                    background: `rgba(${group.color === '#2DD4BF' ? '45,212,191' : '167,139,250'},0.08)`,
-                    border: `1px solid rgba(${group.color === '#2DD4BF' ? '45,212,191' : '167,139,250'},0.2)`,
-                    color: 'var(--text-dim)',
-                    letterSpacing: '0.04em',
-                    display: 'inline-block',
-                  }}>{s}</span>
-                ))}
-              </div>
-            </div>
+            </Reveal>
           ))}
         </div>
 
-        {/* Certifications */}
-        <div style={{
-          opacity: inView ? 1 : 0,
-          transition: 'opacity 0.7s ease 0.5s',
-        }}>
-          <div style={{
-            fontFamily: 'var(--font-body)', fontSize: 11,
-            letterSpacing: '0.18em', textTransform: 'uppercase',
-            color: 'var(--text-dimmer)', marginBottom: 32,
-          }}>Certifications & Credentials</div>
-          
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 20 }}>
-            {certifications.map((c, i) => (
-              <div key={i} style={{
-                position: 'relative',
-                padding: '28px 24px',
-                border: '1px solid rgba(45,212,191,0.22)',
-                borderRadius: 12,
-                background: 'linear-gradient(135deg, rgba(45,212,191,0.045) 0%, rgba(167,139,250,0.04) 100%)',
-                transition: 'all 0.3s ease',
-                cursor: 'pointer',
-                overflow: 'hidden',
-              }}
-              onClick={() => { if (c.file || c.link) window.open(c.file || c.link, '_blank'); }}
-              tabIndex={0}
-              role="link"
-              onKeyDown={(e) => { if ((e.key === 'Enter' || e.key === ' ') && (c.file || c.link)) window.open(c.file || c.link, '_blank'); }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = c.color;
-                e.currentTarget.style.background = `linear-gradient(135deg, rgba(${c.color === '#2DD4BF' ? '45,212,191' : '167,139,250'},0.1) 0%, rgba(167,139,250,0.05) 100%)`;
-                e.currentTarget.style.transform = 'translateY(-4px)';
-                e.currentTarget.style.boxShadow = `0 12px 24px rgba(${c.color === '#2DD4BF' ? '45,212,191' : '167,139,250'},0.12)`;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(45,212,191,0.22)';
-                e.currentTarget.style.background = 'linear-gradient(135deg, rgba(45,212,191,0.045) 0%, rgba(167,139,250,0.04) 100%)';
-                e.currentTarget.style.transform = 'translateY(0)';
-                e.currentTarget.style.boxShadow = 'none';
-              }}>
-                {/* Background accent */}
-                <div style={{
-                  position: 'absolute',
-                  top: 0,
-                  right: 0,
-                  width: 100,
-                  height: 100,
-                  background: `radial-gradient(circle, ${c.color}15 0%, transparent 70%)`,
-                  borderRadius: '50%',
-                  pointerEvents: 'none',
-                }} />
-                
-                <div style={{ position: 'relative', zIndex: 1 }}>
-                  {/* Logo Badge */}
-                  <div style={{
-                    width: 56,
-                    height: 56,
-                    borderRadius: 12,
-                    background: `${c.color}15`,
-                    border: `2px solid ${c.color}40`,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    marginBottom: 16,
-                    fontSize: 28,
-                  }}>
-                    {c.issuer.includes('Microsoft') ? '🔷' : c.issuer.includes('IBM') ? '🟦' : '⭐'}
-                  </div>
-                  
-                  {/* Content */}
-                  <div style={{ marginBottom: 16 }}>
-                    <h4 style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: 15,
-                      fontWeight: 600,
-                      marginBottom: 8,
-                      color: 'var(--text)',
-                      lineHeight: 1.3,
-                    }}>
-                      {c.name}
-                    </h4>
-                    <p style={{
-                      fontFamily: 'var(--font-body)',
-                      fontSize: 12,
-                      color: 'var(--text-dimmer)',
-                      margin: 0,
-                      lineHeight: 1.4,
-                    }}>
-                      {c.issuer}
-                    </p>
-                  </div>
-                  
-                  {/* Status Badge */}
-                  <div style={{
-                    display: 'inline-block',
-                    padding: '4px 10px',
-                    borderRadius: 4,
-                    background: `${c.color}20`,
-                    border: `1px solid ${c.color}40`,
-                    fontSize: 10,
-                    fontFamily: 'var(--font-body)',
-                    color: c.color,
-                    fontWeight: 500,
-                    letterSpacing: '0.05em',
-                    textTransform: 'uppercase',
-                  }}>
-                    {c.status}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <h3 className="proj-heading clear" style={{ marginBottom: 32 }}>Certifications & Credentials</h3>
+        <div className="cert-grid">
+          {certifications.map((c, i) => {
+            const proof = c.file || c.link;
+            return (
+              <Reveal
+                key={c.name}
+                as={proof ? 'a' : 'div'}
+                {...(proof && { href: proof, target: '_blank', rel: 'noreferrer', 'data-see': 'certificate' })}
+                className="cert-card"
+                delay={(i % 3) * 0.08}
+                style={{ '--c': rgb(c.color) }}
+              >
+                <span className="cert-icon" aria-hidden="true">{icon(c.issuer)}</span>
+                <h4>{c.name}</h4>
+                <p>{c.issuer}</p>
+                <span className="cert-status">{c.status}</span>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

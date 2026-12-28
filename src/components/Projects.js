@@ -1,18 +1,34 @@
-import { useRef, useState } from 'react';
-import useInView from '../useInView';
-import { SectionLabel, sectionTitle } from './Experience';
+import { useState } from 'react';
+import { Reveal, SectionTitle } from './Reveal';
 import { useContent } from '../content';
 import { CATEGORIES } from '../content/categories';
 
 const FIRST_BATCH = 9; // cards shown before "Show all"
 
-const rgb = (color) => (color === '#2DD4BF' ? '45,212,191' : '167,139,250');
+const rgb = (color) => (color === '#2DD4BF' ? 'var(--teal-rgb)' : 'var(--violet-rgb)');
 
-function ProjectCard({ project: p, index, shown }) {
+// Cards lean towards the mouse, with a light that follows it.
+function lean(e) {
+  if (e.pointerType !== 'mouse') return;
+  const card = e.currentTarget;
+  const box = card.getBoundingClientRect();
+  const x = (e.clientX - box.left) / box.width; const y = (e.clientY - box.top) / box.height;
+  card.style.setProperty('--mx', `${x * 100}%`);
+  card.style.setProperty('--my', `${y * 100}%`);
+  card.style.setProperty('--ry', `${(x - 0.5) * 9}deg`);
+  card.style.setProperty('--rx', `${(0.5 - y) * 9}deg`);
+}
+const rest = (e) => ['--rx', '--ry'].forEach((name) => e.currentTarget.style.removeProperty(name));
+
+function ProjectCard({ project: p, index }) {
   return (
-    <article
-      className={`proj-card card${p.highlight ? ' featured' : ''}${shown ? ' shown' : ''}`}
-      style={{ '--c': rgb(p.color), animationDelay: `${Math.min(index, FIRST_BATCH) * 0.06}s` }}
+    <Reveal
+      as="article"
+      className={`proj-card card${p.highlight ? ' featured' : ''}`}
+      delay={(index % 3) * 0.09}
+      style={{ '--c': rgb(p.color) }}
+      onPointerMove={lean}
+      onPointerLeave={rest}
     >
       {p.badge && <span className="proj-badge">{p.badge}</span>}
       <div className="proj-bar" />
@@ -28,14 +44,12 @@ function ProjectCard({ project: p, index, shown }) {
           {p.paperLink && <a href={p.paperLink} target="_blank" rel="noreferrer">Research Paper →</a>}
         </div>
       )}
-    </article>
+    </Reveal>
   );
 }
 
 export default function Projects() {
   const { projects } = useContent();
-  const ref = useRef(null);
-  const inView = useInView(ref);
   const [selected, setSelected] = useState([]); // empty = every category
   const [showAll, setShowAll] = useState(false);
 
@@ -57,19 +71,18 @@ export default function Projects() {
     choose(selected.includes(category) ? selected.filter((c) => c !== category) : [...selected, category]);
 
   return (
-    <section id="projects" className="section" style={{ background: 'var(--bg2)' }}>
-      <div ref={ref} style={{ maxWidth: 1100, margin: '0 auto' }}>
-        <SectionLabel label="Projects" inView={inView} />
-        <h2 style={{ ...sectionTitle, marginBottom: 16 }}>Things I've shipped</h2>
-        <p style={{ color: 'var(--text-dim)', fontSize: 14, marginBottom: 48, maxWidth: 480 }}>
+    <section id="projects" className="section">
+      <div style={{ maxWidth: 1100, margin: '0 auto' }}>
+        <SectionTitle tag="projects">Things I've shipped</SectionTitle>
+        <p className="clear" style={{ color: 'var(--text-dim)', fontSize: 14, margin: '28px 0 48px', maxWidth: 480 }}>
           A collection of projects across AI, computer vision, and tooling — from hackathon sprints to published research.
         </p>
 
         {featured.length > 0 && (
           <>
-            <h3 className="proj-heading">★ Highlights</h3>
+            <h3 className="proj-heading clear">★ Highlights</h3>
             <div className="featured-grid">
-              {featured.map((p, i) => <ProjectCard key={p.title} project={p} index={i} shown={inView} />)}
+              {featured.map((p, i) => <ProjectCard key={p.title} project={p} index={i} />)}
             </div>
           </>
         )}
@@ -77,8 +90,8 @@ export default function Projects() {
         {others.length > 0 && (
           <>
             <div className="proj-toolbar">
-              <h3 className="proj-heading">More projects</h3>
-              <span role="status">Showing {visible.length} of {matching.length}</span>
+              <h3 className="proj-heading clear">More projects</h3>
+              <span role="status" className="clear">Showing {visible.length} of {matching.length}</span>
             </div>
 
             {categories.length > 0 && (
@@ -97,7 +110,7 @@ export default function Projects() {
             {/* A new key per filter replays the entrance animation. */}
             <div className="proj-grid" key={selected.join()}>
               {visible.map((p, i) => (
-                <ProjectCard key={p.title} project={p} index={i % FIRST_BATCH} shown={inView} />
+                <ProjectCard key={p.title} project={p} index={i} />
               ))}
             </div>
 

@@ -7,6 +7,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0B1220" />
+    <script>
+      // Use the visitor's saved theme before anything is drawn. The admin page stays dark.
+      try {
+        if (localStorage.getItem('theme') === 'light' && !/^\/admin/.test(window.location.pathname)) {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#F2F3FA';
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,
 <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
     <defs>

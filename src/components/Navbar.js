@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { useTheme } from '../theme';
+import { useLikelihood } from './Likelihood';
 
 const navItems = ['Why Me', 'Experience',  'Skills', 'Projects', 'Education', 'Contact'];
 
@@ -6,6 +8,9 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState('Why Me');
   const [open, setOpen] = useState(false); // menu on small screens
+  const [theme, toggleTheme] = useTheme();
+  const { percent, note } = useLikelihood();
+  const other = theme === 'dark' ? 'light' : 'dark';
 
   useEffect(() => {
     // 1. Handle Scroll logic (Background + Top-of-page forced active)
@@ -73,11 +78,11 @@ export default function Navbar() {
   return (
     <nav className="navbar" style={{
       position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
-      display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+      display: 'flex', alignItems: 'center',
       height: 64,
-      background: open ? 'var(--navy)' : scrolled ? 'rgba(11,18,32,0.9)' : 'transparent',
+      background: open ? 'var(--navy)' : scrolled ? 'rgba(var(--navy-rgb),0.86)' : 'transparent',
       backdropFilter: scrolled ? 'blur(20px)' : 'none',
-      borderBottom: scrolled || open ? '1px solid rgba(148,163,184,0.16)' : 'none',
+      borderBottom: scrolled || open ? '1px solid var(--border2)' : '1px solid transparent',
       transition: 'all 0.4s ease',
     }}>
       <button
@@ -89,13 +94,24 @@ export default function Navbar() {
           fontWeight: 800,
           fontSize: 18,
           letterSpacing: '-0.02em',
-          background: 'linear-gradient(135deg, var(--accent), var(--accent2))',
-          WebkitBackgroundClip: 'text',
-          WebkitTextFillColor: 'transparent',
+          background: 'none',
+          color: 'var(--accent)',
           cursor: 'pointer',
         }}
         onClick={() => scrollTo('Why Me')}
       >HP</button>
+
+      <button className="likelihood" onClick={() => scrollTo('Contact')} title="Just for fun. It only looks at how far you’ve scrolled.">
+        <span className="note">{note}</span> {percent}% likely to reach out
+      </button>
+
+      <button className="theme-toggle" onClick={toggleTheme} aria-label={`Switch to ${other} theme`} title={`Switch to ${other} theme`} data-see={other}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <mask id="moon"><rect width="24" height="24" fill="#fff" /><circle className="bite" cx="17" cy="8" r="7" fill="#000" /></mask>
+          <circle className="disc" cx="12" cy="12" r="8" fill="currentColor" mask="url(#moon)" />
+          <path className="rays" d="M12 1v2.6M12 20.4V23M1 12h2.6M20.4 12H23M4.2 4.2 6 6M18 18l1.8 1.8M4.2 19.8 6 18M18 6l1.8-1.8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+        </svg>
+      </button>
 
       <button className="nav-toggle" aria-label="Menu" aria-expanded={open} aria-controls="nav-items" onClick={() => setOpen(!open)}>
         {open ? '✕' : '☰'}
@@ -107,14 +123,14 @@ export default function Navbar() {
             key={item}
             onClick={() => scrollTo(item)}
             style={{
-              background: active === item ? 'rgba(45,212,191,0.14)' : 'transparent',
+              background: active === item ? 'rgba(var(--teal-rgb),0.14)' : 'transparent',
               border: 'none',
               color: active === item ? 'var(--accent)' : 'var(--text-dim)',
               fontFamily: 'var(--font-body)',
               fontSize: 12,
               letterSpacing: '0.08em',
               textTransform: 'uppercase',
-              padding: '6px 16px',
+              padding: '6px 12px',
               borderRadius: 4,
               cursor: 'pointer',
               transition: 'all 0.2s',
@@ -124,6 +140,8 @@ export default function Navbar() {
           </button>
         ))}
       </div>
+
+      <span className="nav-progress" style={{ transform: `scaleX(${percent / 100})` }} />
     </nav>
   );
 }
