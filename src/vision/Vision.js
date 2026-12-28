@@ -74,7 +74,10 @@ function start(canvas, projectCount) {
   const readColors = () => {
     const css = getComputedStyle(document.documentElement);
     const rgb = (name) => css.getPropertyValue(name).split(',').map((v) => Number(v) / 255);
-    goal = [...rgb('--navy-rgb'), ...rgb('--teal-rgb'), ...rgb('--violet-rgb'), ...rgb('--spark-rgb'), ...rgb('--off-white-rgb'), getTheme() === 'light' ? 1 : 0];
+    const light = getTheme() === 'light';
+    const pair = [rgb('--teal-rgb'), rgb('--violet-rgb')];
+    if (light) pair.reverse(); // the iris runs orange, magenta, ultraviolet
+    goal = [...rgb('--navy-rgb'), ...pair.flat(), ...rgb('--spark-rgb'), ...rgb('--off-white-rgb'), light ? 1 : 0];
     colors ||= goal.slice();
   };
 
@@ -177,12 +180,12 @@ function start(canvas, projectCount) {
     const light = colors[15] > 0.5;
     gl.clearColor(colors[0], colors[1], colors[2], 1);
     gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.enable(gl.BLEND); // glowing light on dark, ink on light
-    gl.blendFunc(gl.SRC_ALPHA, light ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
+    gl.enable(gl.BLEND); // overlapping points glow brighter on dark, and print deeper on light
 
     attribute('aFrom', buffers[from]);
     attribute('aTo', buffers[to]);
     gl.uniform1f(u('uTime'), time);
+    gl.uniform1f(u('uGrow'), Math.sqrt(total / count)); // fewer points are drawn larger
     gl.uniform1f(u('uMix'), mix);
     gl.uniform1f(u('uOpen'), open);
     gl.uniform1f(u('uPupil'), pupil);
@@ -195,6 +198,13 @@ function start(canvas, projectCount) {
     gl.uniform3f(u('uViewFrom'), viewFrom[0], viewFrom[1], viewFrom[2]);
     gl.uniform3f(u('uViewTo'), viewTo[0], viewTo[1], viewTo[2]);
     ['uTeal', 'uViolet', 'uSpark', 'uInk'].forEach((name, i) => gl.uniform3f(u(name), ...colors.slice(3 + i * 3, 6 + i * 3)));
+    if (light && count > total * 0.4) { // washes of colour, skipped on very slow devices
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform1f(u('uWash'), 1);
+      gl.drawArrays(gl.POINTS, 0, count);
+    }
+    if (light) gl.blendFunc(gl.DST_COLOR, gl.ONE_MINUS_SRC_ALPHA); else gl.blendFunc(gl.ONE, gl.ONE);
+    gl.uniform1f(u('uWash'), 0);
     gl.drawArrays(gl.POINTS, 0, count);
 
     // Fewer points on devices that can't keep up.

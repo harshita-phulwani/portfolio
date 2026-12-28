@@ -31,20 +31,21 @@
   color-scheme: dark;
 }
 
-/* "navy" is the page colour and "off-white" the text colour, so the light theme swaps them. */
+/* The light theme is a sunrise: ultraviolet, magenta and orange ink on bright paper.
+   The names come from the dark theme: "navy" is the page, "off-white" the text, "teal" the accent. */
 :root[data-theme='light'] {
-  --navy: #F2F3FA;
+  --navy: #F8F4FF;
   --slate: #FFFFFF;
-  --teal: #0A7468;
-  --violet: #6842DB;
-  --off-white: #12162B;
-  --cool-gray: #4A5270;
-  --navy-rgb: 242, 243, 250;
-  --teal-rgb: 10, 116, 104;
-  --violet-rgb: 104, 66, 219;
-  --spark-rgb: 200, 62, 12;
-  --off-white-rgb: 18, 22, 43;
-  --cool-gray-rgb: 74, 82, 112;
+  --teal: #4A22F4;
+  --violet: #C2127A;
+  --off-white: #170F33;
+  --cool-gray: #4E4870;
+  --navy-rgb: 248, 244, 255;
+  --teal-rgb: 74, 34, 244;
+  --violet-rgb: 194, 18, 122;
+  --spark-rgb: 212, 62, 0;
+  --off-white-rgb: 23, 15, 51;
+  --cool-gray-rgb: 78, 72, 112;
   --text-dimmer: rgba(var(--cool-gray-rgb), 0.92);
   --border2: rgba(var(--cool-gray-rgb), 0.22);
   color-scheme: light;
@@ -112,7 +113,7 @@ main { position: relative; z-index: 1; }
 .eye-spot { position: relative; width: 100%; }
 .eye-hint {
   position: absolute;
-  right: 0; bottom: 0;
+  right: 0; bottom: -24px; /* level with the role tag, so the eye never touches it */
   color: var(--text-dim);
   font-size: 12px;
   animation: appear 0.8s 2.6s backwards;
@@ -219,7 +220,7 @@ main { position: relative; z-index: 1; }
   min-height: calc(100svh / var(--zoom));
   padding: 64px var(--gutter) 44px;
 }
-.hero .eye-spot { flex: 1; min-height: 300px; margin-bottom: 12px; }
+.hero .eye-spot { flex: 1; min-height: 300px; margin-bottom: 24px; }
 .hero-name { margin-bottom: 26px; }
 .hero h1 {
   font-family: var(--font-display);
@@ -552,6 +553,8 @@ main { position: relative; z-index: 1; }
 @media (max-width: 600px) {
   :root { --gutter: 20px; --section-space: 80px; }
   .hero { padding-bottom: 32px; }
+  .hero .for-mouse { display: none; } /* too long to fit beside the role tag */
+  .hero .for-touch { display: block; }
   .hero .eye-spot { min-height: 230px; }
   .hero-name { margin-left: -12px; padding: 10px 12px 12px; }
   .framed { margin-left: -12px; padding-left: 12px; padding-right: 12px; }
@@ -566,6 +569,8 @@ main { position: relative; z-index: 1; }
   .skill-groups, .contact-links { grid-template-columns: minmax(0, 1fr); }
   .skill-groups { gap: 20px; }
 }
+
+@media (max-width: 345px) { .hero .for-touch { display: none; } } /* no room beside the role tag */
 
 /* The chat fills small screens, so the keyboard never covers it */
 @media (max-width: 600px), (max-height: 560px) {

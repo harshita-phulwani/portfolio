@@ -1,7 +1,7 @@
 export const vertex = `
 precision highp float;
 attribute vec4 aFrom, aTo, aSeed;
-uniform float uTime, uMix, uOpen, uPupil, uAspect, uPx, uShock, uLight;
+uniform float uTime, uMix, uOpen, uPupil, uAspect, uPx, uShock, uLight, uWash, uGrow;
 uniform vec2 uGaze, uPointer, uShockAt, uFade; // uFade: brightness of the two shapes
 uniform vec3 uViewFrom, uViewTo; // centre x, centre y, scale
 uniform vec3 uTeal, uViolet, uSpark, uInk;
@@ -30,7 +30,7 @@ vec2 place(vec4 p) {
     vec2 at = uGaze + normalize(p.xy) * (uPupil + n * (0.42 - uPupil));
     color = mix(uSpark, uTeal, smoothstep(0.05, 0.34, n + (s.y - 0.5) * 0.16));
     color = mix(color, uViolet, smoothstep(0.5, 0.95, n));
-    alpha = 0.45 + s.z * 0.55;
+    alpha = (0.45 + s.z * 0.55) * (1.0 - uLight * 0.35);
     vec2 shown = underLids(at);
     if (abs(shown.y - at.y) > 0.001) alpha *= 0.35;
     return shown;
@@ -67,7 +67,7 @@ vec2 place(vec4 p) {
   if (kind < 12.5) { // neural network, with signals moving through it
     float pulse = smoothstep(0.86, 1.0, sin(p.x * 3.0 - uTime * 2.0 + p.y * 1.5));
     p.xz = spin(p.xz, sin(uTime * 0.18) * 0.3);
-    if (kind > 11.5) { color = mix(uViolet, uSpark, pulse); size *= 1.3; }
+    if (kind > 11.5) { color = mix(uViolet, uSpark, pulse); size *= 1.3; alpha -= uLight * 0.3; }
     else { color = mix(uTeal, uSpark, pulse); alpha = 0.22 + pulse * 0.7; }
     return p.xy / (1.0 + p.z * 0.25);
   }
@@ -75,8 +75,8 @@ vec2 place(vec4 p) {
     p.xz = spin(p.xz, uTime * 0.06);
     p.yz = spin(p.yz, 0.62);
     float far = length(p.xyz);
-    color = kind > 13.5 ? mix(uSpark, uInk, s.y * 0.7) : mix(uViolet, uTeal, smoothstep(0.2, 1.3, far));
-    alpha = kind > 13.5 ? 0.95 : 0.4;
+    color = kind > 13.5 ? mix(uSpark, mix(uInk, uTeal, uLight), s.y * 0.7) : mix(uViolet, uTeal, smoothstep(0.2, 1.3, far));
+    alpha = kind > 13.5 ? 0.95 - uLight * 0.6 : 0.4; // dense ink turns brown, so use less
     return p.xy / (1.0 + p.z * 0.25);
   }
   p.xz = spin(p.xz, uTime * 0.22);
@@ -106,8 +106,14 @@ void main() {
   }
 
   gl_Position = vec4(at, 0.0, 1.0);
-  gl_PointSize = mix(fromSize, size, m) * uPx;
+  gl_PointSize = mix(fromSize, size, m) * uPx * uGrow;
   vColor = look;
+
+  if (uWash > 0.5) { // some points again, large and faint: ink bleeding into the paper
+    gl_PointSize = (14.0 + aSeed.w * 22.0) * uPx;
+    vColor.a *= 0.08 * smoothstep(0.1, 0.5, distance(look.rgb, uInk));
+    if (fract(aSeed.x * 97.0) > 0.22) gl_Position = vec4(9.0, 9.0, 0.0, 1.0);
+  }
 }`;
 
 export const fragment = `
@@ -115,5 +121,6 @@ precision mediump float;
 varying vec4 vColor;
 void main() {
   float d = length(gl_PointCoord - 0.5);
-  gl_FragColor = vec4(vColor.rgb, vColor.a * smoothstep(0.5, 0.2, d));
+  float a = vColor.a * smoothstep(0.5, 0.2, d);
+  gl_FragColor = vec4(vColor.rgb * a, a);
 }`;

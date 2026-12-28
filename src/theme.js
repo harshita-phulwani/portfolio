@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
 
-const COLORS = { dark: '#0B1220', light: '#F2F3FA' };
+const COLORS = { dark: '#0B1220', light: '#F8F4FF' };
 export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const getTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
