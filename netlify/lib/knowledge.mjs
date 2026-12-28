@@ -49,7 +49,7 @@ const FACTS = [
     text: 'At TCS, Harshita built a Visual Studio extension from scratch in C# and .NET and improved the VS Code extension to measure GitHub Copilot adoption. She designed the telemetry pipeline behind it, from the extensions through Azure Functions and SQL Server to Streamlit dashboards, with 90-day retention. She also shipped a searchable dependency graph and a one-click bulk Excel-to-database import.',
   },
   {
-    id: 'tcs-ai', title: 'AI and backend work at TCS', source: ['Experience', link('experience')], mentions: ['microservices', 'conversational ai'],
+    id: 'tcs-ai', title: 'AI and backend work at TCS', source: ['Experience', link('experience')], mentions: ['conversation orchestration', 'hypercare'],
     keywords: 'tcs llm agent workflow chatbot spring boot oauth2 api soap rest migration aws azure hypercare',
     text: 'At TCS, Harshita worked on an enterprise conversational AI platform on AWS and Azure, built Java and Spring Boot microservices for conversation orchestration and OAuth2 authentication, and created LLM workflows and agent tools with prompt engineering and tool calling. She led the SOAP-to-REST migration analysis and supported HyperCare during a live architecture migration.',
   },
@@ -113,7 +113,7 @@ export function buildChunks(content) {
       id: `project:${p.title}`, title: p.title, project: p,
       source: [p.title, p.link || p.paperLink || link('projects')], mentions: [p.title.toLowerCase()],
       keywords: [...(p.tags || []), ...(p.categories || []), p.subtitle, 'project'].join(' '),
-      text: `${p.title} (${p.subtitle}): ${sentence(p.description)}${p.badge ? ` Recognition: ${p.badge}.` : ''}${p.tags?.length ? ` Built with or about: ${p.tags.join(', ')}.` : ''}`,
+      text: `${p.title} (${p.subtitle}): ${sentence(p.description)}${p.badge ? ` Recognition: ${p.badge}.` : ''}${p.highlight ? ' This is one of her highlighted projects.' : ''}${p.tags?.length ? ` Built with or about: ${p.tags.join(', ')}.` : ''}`,
     })),
   ];
 }
