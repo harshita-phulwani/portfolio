@@ -7,7 +7,7 @@ const education = [
     degree: 'B.Tech in Computer Science',
     institution: 'ABES Institute of Technology, Ghaziabad',
     board: 'AKTU',
-    period: '2021 — 2025',
+    period: '2020 — 2024',
     cgpa: '7.54',
     color: '#2DD4BF',
     icon: '🎓',

@@ -5,8 +5,7 @@ const experiences = [
   {
     role: 'Cloud & AI Application Developer',
     company: 'Tata Consultancy Services',
-    period: 'April 2025 — Present',
-    tag: 'Current',
+    period: 'April 2025 — November 2026',
     color: 'var(--accent)',
     bullets: [
       'Created twin IDE extensions (Visual Studio + VS Code) that don’t just sit pretty — they track how AI actually gets used in real codebases.',
