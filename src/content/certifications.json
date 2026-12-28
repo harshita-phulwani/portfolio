@@ -24,6 +24,62 @@
     "color": "#2DD4BF"
   },
   {
+    "name": "Azure Solutions Architect Expert",
+    "issuer": "Microsoft",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/1dITCc2_ptnZOQZpm-ekb8YeXDnupN7uT/view?usp=sharing",
+    "file": "",
+    "color": "#2DD4BF"
+  },
+  {
+    "name": "Azure Administrator Associate",
+    "issuer": "Microsoft",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/1lawId_6IG5ex8Y5cWtnevFGlk0SroBve/view?usp=sharing",
+    "file": "",
+    "color": "#2DD4BF"
+  },
+  {
+    "name": "AWS Certified Generative AI Developer - Professional",
+    "issuer": "Amazon Web Services",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/1344r6Lg7p7QJXWqW0DFMWWIUr3qvUfb2/view?usp=sharing",
+    "file": "",
+    "color": "#A78BFA"
+  },
+  {
+    "name": "AWS Certified Machine Learning Engineer - Associate",
+    "issuer": "Amazon Web Services",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/17ZcEZL7NTiWfQ6n1K5Wl90mEw6vEC-AG/view?usp=sharing",
+    "file": "",
+    "color": "#A78BFA"
+  },
+  {
+    "name": "AWS Certified Solutions Architect - Associate",
+    "issuer": "Amazon Web Services",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/1t636FQTDolX1mzoKyVnhf8YoFGoHcvao/view?usp=sharing",
+    "file": "",
+    "color": "#A78BFA"
+  },
+  {
+    "name": "AWS Certified AI Practitioner",
+    "issuer": "Amazon Web Services",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/1N5nn8hZvXQ6Z1wjyU32mPU-apNZJbJxJ/view?usp=sharing",
+    "file": "",
+    "color": "#A78BFA"
+  },
+  {
+    "name": "AWS Certified Cloud Practitioner",
+    "issuer": "Amazon Web Services",
+    "status": "Active",
+    "link": "https://drive.google.com/file/d/1haSoKVpsqcm8sqFRmydCCqCidFM9HOrm/view?usp=sharing",
+    "file": "",
+    "color": "#A78BFA"
+  },
+  {
     "name": "Machine Learning with Python",
     "issuer": "IBM Professional Certification",
     "status": "Active",

@@ -101,7 +101,7 @@ export function buildChunks(content) {
     {
       id: 'certifications', names: certifications.map((c) => c.name), title: 'Certifications', source: ['Certifications', link('skills')], mentions: ['azure ai engineer', 'devops engineer expert'],
       keywords: 'certification certificate certified credential microsoft aws ibm azure cloud exam',
-      text: `Harshita's certifications: ${certNames.join('; ')}. Her resume also lists these AWS certifications: Generative AI Developer, Machine Learning Engineer Associate and Cloud Practitioner.`,
+      text: `Harshita's certifications: ${certNames.join('; ')}.`,
     },
     {
       id: 'projects', title: 'Projects overview', source: ['Projects', link('projects')], mentions: [],
