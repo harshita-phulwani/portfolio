@@ -30,16 +30,15 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section contact">
-      <div data-eye className="eye-spot" aria-hidden="true" />
-
-      <div className="contact-body">
-        <SectionTitle tag="you, about to reach out">Let's build something great</SectionTitle>
-        <p className="contact-text clear">
+      <div data-mark className="mark-spot" aria-hidden="true" />
+      <div className="wide">
+        <SectionTitle tag="Match point" ghost="Contact">Let's build something great</SectionTitle>
+        <p className="lead">
           If it’s AI, systems, or cool tech — I’m in. You made it to the end, so one of us is already
           interested. Write to me before someone else does.
         </p>
-        <a className="button-main big" href="mailto:phulwani.harshita.hp@gmail.com?subject=I%20saw%20your%20portfolio" data-dilate data-see="great choice">
-          Email me first
+        <a className="button main big" href="mailto:phulwani.harshita.hp@gmail.com?subject=I%20saw%20your%20portfolio" data-see="great choice">
+          <span>Email me first</span>
         </a>
 
         <div className="contact-links">
@@ -47,7 +46,7 @@ export default function Contact() {
             <Reveal
               key={l.label}
               as="a"
-              className="contact-link"
+              className="contact-link panel"
               delay={(i % 2) * 0.08}
               href={l.href || resumeUrl}
               target={l.href?.startsWith('mailto:') ? undefined : '_blank'}

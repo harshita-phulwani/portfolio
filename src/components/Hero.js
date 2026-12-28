@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { calm } from '../theme';
 
 const roles = ['AI Engineer', 'Cloud Application Developer', 'Problem Solver', 'Tech Enthusiast'];
-const NOISE = 'abcdefghijklmnopqrstuvwxyz0123456789/_+';
+const NOISE = 'ABCDEFGHJKLMNPQRSTUVXYZ0123456789/+';
 
 // Decodes one role after another, letter by letter.
 function useDecodedRole() {
@@ -24,34 +24,44 @@ function useDecodedRole() {
   return text;
 }
 
+const Name = () => (
+  <>
+    <span className="name-word"><span>Harshita</span></span>{' '}
+    <span className="name-word"><span>Phulwani</span></span>
+  </>
+);
+
+// The section is taller than the screen. While it is pinned, scrolling cuts the name in half,
+// shatters the initials behind it and fills the screen with red (see "Hero" in index.css).
 export default function Hero() {
   const role = useDecodedRole();
   return (
-    <section id="why-me" className="hero">
-      <div data-eye className="eye-spot" aria-hidden="true">
-        <span className="eye-hint for-mouse">Move your mouse. It’s watching.</span>
-        <span className="eye-hint for-touch">Tap the eye.</span>
-      </div>
+    <section id="why-me" className="hero" data-scroll="pin">
+      <div className="hero-stage">
+        <span className="hero-slash" aria-hidden="true" />
+        <div data-mark className="mark-spot" aria-hidden="true" />
 
-      <div className="hero-name framed in">
-        <span className="frame-tag" aria-hidden="true">{role}</span>
-        <h1 aria-label="Harshita Phulwani">
-          <span className="rise"><span style={{ '--d': '0.25s' }}>Harshita</span></span>{' '}
-          <span className="rise"><span className="surname" style={{ '--d': '0.4s' }}>Phulwani</span></span>
-        </h1>
-        <p className="sr-only">{roles.join(', ')}</p>
-      </div>
-
-      <div className="hero-foot">
-        <p>
-          Code meets intelligence. Ideas meet execution. I design AI that solves, scales, and stands out.
-          Fast learner, faster builder, always experimenting. If you want innovation — you’re looking at it.
-        </p>
-        <div className="hero-actions">
-          <a className="button-main" href="#contact" data-dilate data-see="good choice">Reach out</a>
-          <a className="button-quiet" href="#projects">See the work</a>
-          <span className="available">Available for opportunities</span>
+        <div className="hero-side">
+          <p className="hero-role" aria-hidden="true">{role}</p>
+          <p className="sr-only">{roles.join(', ')}</p>
+          <p className="hero-text">
+            Code meets intelligence. Ideas meet execution. I design AI that solves, scales, and stands out.
+            Fast learner, faster builder, always experimenting. If you want innovation — you’re looking at it.
+          </p>
+          <div className="hero-actions">
+            <a className="button main" href="#contact" data-see="good choice"><span>Reach out</span></a>
+            <a className="button" href="#projects"><span>See the work</span></a>
+          </div>
         </div>
+
+        <h1 aria-label="Harshita Phulwani">
+          <span className="name-half top"><Name /></span>
+          <span className="name-half bottom" aria-hidden="true"><Name /></span>
+        </h1>
+
+        <p className="available">Available for opportunities</p>
+
+        <div className="hero-flood" aria-hidden="true"><b>Ideas meet</b><b>execution</b></div>
       </div>
     </section>
   );

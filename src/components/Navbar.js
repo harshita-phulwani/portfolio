@@ -89,30 +89,8 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="navbar" style={{
-      position: 'fixed', top: 0, left: 0, right: 0, zIndex: 1000,
-      display: 'flex', alignItems: 'center',
-      height: 64,
-      background: open ? 'var(--navy)' : scrolled ? 'rgba(var(--navy-rgb),0.86)' : 'transparent',
-      backdropFilter: scrolled ? 'blur(20px)' : 'none',
-      borderBottom: scrolled || open ? '1px solid var(--border2)' : '1px solid transparent',
-      transition: 'all 0.4s ease',
-    }}>
-      <button
-        aria-label="Back to top"
-        style={{
-          border: 'none',
-          padding: '8px 0',
-          fontFamily: 'var(--font-display)',
-          fontWeight: 800,
-          fontSize: 18,
-          letterSpacing: '-0.02em',
-          background: 'none',
-          color: 'var(--accent)',
-          cursor: 'pointer',
-        }}
-        onClick={() => scrollTo('Why Me')}
-      >HP</button>
+    <nav className={`navbar${scrolled ? ' scrolled' : ''}${open ? ' menu-open' : ''}`}>
+      <button className="brand" aria-label="Back to top" onClick={() => scrollTo('Why Me')}>HP</button>
 
       <button className="likelihood" onClick={() => scrollTo('Contact')} title="Just for fun. It only looks at how far you’ve scrolled.">
         <span className="note">{note}</span> {percent}% likely to reach out
@@ -131,30 +109,12 @@ export default function Navbar() {
       </button>
 
       <div id="nav-items" className={`nav-items${open ? ' open' : ''}`}>
-        {navItems.map(item => (
-          <button
-            key={item}
-            onClick={() => scrollTo(item)}
-            style={{
-              background: active === item ? 'rgba(var(--teal-rgb),0.14)' : 'transparent',
-              border: 'none',
-              color: active === item ? 'var(--accent)' : 'var(--text-dim)',
-              fontFamily: 'var(--font-body)',
-              fontSize: 12,
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase',
-              padding: '6px 12px',
-              borderRadius: 4,
-              cursor: 'pointer',
-              transition: 'all 0.2s',
-            }}
-          >
-            {item}
-          </button>
+        {navItems.map((item) => (
+          <button key={item} className={active === item ? 'active' : undefined} onClick={() => scrollTo(item)}>{item}</button>
         ))}
       </div>
 
-      <span className="nav-progress" style={{ transform: `scaleX(${percent / 100})` }} />
+      <span className="health" style={{ '--health': `${percent}%` }} aria-hidden="true" />
     </nav>
   );
 }

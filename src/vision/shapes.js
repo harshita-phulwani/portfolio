@@ -1,89 +1,94 @@
-// The shapes the points of light form. Every shape has the same number of points, so any
-// shape can turn into any other. Each point is x, y, z, kind (see shader.js for the kinds).
-const rand = (min = 0, max = 1) => min + Math.random() * (max - min);
-const bell = () => (Math.random() + Math.random() + Math.random()) / 1.5 - 1; // mostly near 0
+// The shapes behind the page, built from triangles. Every shape has the same number of
+// triangles, so any shape can shatter and rebuild itself as any other.
+export const COUNT = 1500;
 
-function fill(count, point) {
-  const data = new Float32Array(count * 4);
-  for (let i = 0; i < count; i += 1) data.set(point(i), i * 4);
+const rand = (min = 0, max = 1) => min + Math.random() * (max - min);
+const sub = (a, b) => a.map((v, i) => v - b[i]);
+const mid = (...points) => [0, 1, 2].map((i) => points.reduce((sum, p) => sum + p[i], 0) / points.length);
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+// Splits the largest triangles until there are COUNT of them, then lists for every corner:
+// its position, the centre of its triangle, and the direction the triangle faces.
+function pack(faces) {
+  const list = faces.map(({ points, from }) => {
+    const n = cross(sub(points[1], points[0]), sub(points[2], points[0]));
+    const size = Math.hypot(...n) || 1;
+    const out = dot(n, sub(mid(...points), from)) < 0 ? -1 : 1;
+    return { points, size, normal: n.map((v) => (v * out) / size) };
+  });
+  while (list.length < COUNT) {
+    let big = 0;
+    for (let i = 1; i < list.length; i += 1) if (list[i].size > list[big].size) big = i;
+    const { points, size, normal } = list[big];
+    const long = [0, 1, 2].sort((a, b) => Math.hypot(...sub(points[(b + 1) % 3], points[b])) - Math.hypot(...sub(points[(a + 1) % 3], points[a])))[0];
+    const [a, b, c] = [points[long], points[(long + 1) % 3], points[(long + 2) % 3]];
+    const cut = rand(0.38, 0.62);
+    const m = a.map((v, i) => v + (b[i] - v) * cut);
+    list[big] = { points: [a, m, c], size: size * cut, normal };
+    list.push({ points: [m, b, c], size: size * (1 - cut), normal });
+  }
+  const data = new Float32Array(COUNT * 27);
+  list.slice(0, COUNT).forEach(({ points, normal }, t) => {
+    const centre = mid(...points);
+    points.forEach((p, k) => data.set([...p, ...centre, ...normal], t * 27 + k * 9));
+  });
   return data;
 }
 
-const pick = (...options) => { // [share, make], ...
-  let roll = Math.random();
-  for (const [share, make] of options) { roll -= share; if (roll < 0) return make(); }
-  return options[0][1]();
-};
-
-const FIBRES = Array.from({ length: 150 }, () => [rand(0, Math.PI * 2), rand(0.4, 1), rand(-0.5, 0.5)]);
-
-export const eye = (count) => fill(count, () => pick(
-  [0.5, () => { // iris: wavy fibres running out from the pupil
-    const [angle, reach, bend] = FIBRES[Math.floor(Math.random() * FIBRES.length)];
-    const n = Math.random() < 0.25 ? rand(0.1, 0.32) : rand() ** 0.8 * (0.55 + 0.45 * reach);
-    const a = angle + bend * n * 0.4 + bell() * 0.018;
-    const r = 0.15 + n * 0.27;
-    return [Math.cos(a) * r, Math.sin(a) * r, 0, 0];
-  }],
-  [0.05, () => { const a = rand(0, Math.PI * 2); const r = 0.415 + bell() * 0.012; return [Math.cos(a) * r, Math.sin(a) * r, 0, 0]; }],
-  [0.1, () => [rand(-1, 1), bell() * 0.014, 0, 1]], // upper lid
-  [0.05, () => [rand(-1, 1), bell() * 0.01, 0, 2]], // lower lid
-  [0.12, () => { const lash = Math.floor(rand(0, 46)) / 45; return [lash * 1.86 - 0.93, rand() ** 0.8, bell() * 0.006, 3]; }],
-  [0.04, () => [rand(-0.92, 1.02), bell() * 0.02, 0, 4]], // crease above the lid
-  [0.06, () => [rand(-3, 3), rand(-1.6, 1.6), rand(-0.5, 0.5), 5]], // dust
-  [0.03, () => { const x = rand(-0.95, 0.95); return [x, rand(-0.36, 0.5), 0, 6]; }],
-  [0.01, () => { const a = rand(0, Math.PI * 2); const r = Math.sqrt(rand()) * 0.034; return [Math.cos(a) * r, Math.sin(a) * r, 0, 7]; }],
-  [0.04, () => { const a = rand(0, Math.PI * 2); const r = Math.sqrt(rand()); return [Math.cos(a) * r, Math.sin(a) * r, 0, 8]; }],
-));
-
-export const scatter = (count) => fill(count, () => [rand(-3, 3), rand(-1.6, 1.6), rand(-1, 1), 5]);
-
-export const wave = (count) => fill(count, () => { // the signal: live streams and telemetry
-  const line = Math.floor(rand(0, 26)) / 25;
-  return [rand(-2.1, 2.1), bell() * 0.008, line * 2 - 1, 10];
+const splinter = (at, size) => ({
+  points: [0, 1, 2].map(() => at.map((v) => v + rand(-size, size))),
+  from: at.map((v) => v + rand(-0.01, 0.01)),
 });
+const dust = (count) => Array.from({ length: count }, () => splinter([rand(-2.8, 2.8), rand(-1.4, 1.4), rand(-1.4, 0.9)], rand(0.012, 0.05)));
 
-export const network = (count) => {
-  const layers = [5, 8, 11, 8, 4].map((n, layer) => Array.from({ length: n }, (_, i) => [
-    (layer - 2) * 0.82, ((i + 0.5) / n - 0.5) * (0.9 + n * 0.09), rand(-0.35, 0.35),
-  ]));
-  const any = (list) => list[Math.floor(Math.random() * list.length)];
-  return fill(count, () => {
-    if (Math.random() < 0.4) {
-      const [x, y, z] = any(any(layers));
-      const a = rand(0, Math.PI * 2); const r = 0.045 * Math.sqrt(rand());
-      return [x + Math.cos(a) * r, y + Math.sin(a) * r, z, 12];
-    }
-    const l = Math.floor(rand(0, 4));
-    const from = any(layers[l]); const to = any(layers[l + 1]); const t = rand();
-    return [0, 1, 2].map((k) => from[k] + (to[k] - from[k]) * t).concat(11);
-  });
-};
+// The initials, cut like gems. Each piece is a convex outline, seen from the front.
+const LETTERS = [
+  [[-1, -0.62], [-0.7, -0.5], [-0.7, 0.62], [-1, 0.62]],
+  [[-0.7, -0.12], [-0.4, 0.02], [-0.4, 0.24], [-0.7, 0.1]],
+  [[-0.4, -0.62], [-0.1, -0.62], [-0.1, 0.62], [-0.4, 0.5]],
+  [[0.1, -0.62], [0.4, -0.5], [0.4, 0.62], [0.1, 0.62]],
+  [[0.4, 0.36], [0.7, 0.36], [0.86, 0.62], [0.4, 0.62]],
+  [[0.7, 0.36], [0.86, 0.62], [1, 0.46], [1, 0], [0.86, -0.16], [0.7, 0.08]],
+  [[0.4, -0.16], [0.86, -0.16], [0.7, 0.08], [0.4, 0.08]],
+];
 
-export const galaxy = (count, clusters) => { // one bright cluster for every project
-  const stars = Array.from({ length: Math.max(1, clusters) }, (_, i) => {
-    const t = (i + 0.6) / clusters;
-    const a = i * 2.4;
-    return [Math.cos(a) * (0.25 + t * 1.1), bell() * 0.08, Math.sin(a) * (0.25 + t * 1.1)];
+export function mark() {
+  const deep = 0.15;
+  const faces = LETTERS.flatMap((outline) => {
+    const [x, y] = mid(...outline.map((p) => [...p, 0]));
+    return outline.flatMap((a, i) => {
+      const b = outline[(i + 1) % outline.length];
+      const face = (...points) => ({ points, from: [x, y, 0] });
+      return [
+        face([...a, deep], [...b, deep], [x, y, deep + 0.09]),
+        face([...a, -deep], [...b, -deep], [x, y, -deep - 0.09]),
+        face([...a, deep], [...b, deep], [...b, -deep]),
+        face([...a, deep], [...b, -deep], [...a, -deep]),
+      ];
+    });
   });
-  return fill(count, (i) => {
-    if (Math.random() < 0.38) {
-      const s = stars[i % stars.length];
-      return [s[0] + bell() * 0.045, s[1] + bell() * 0.045, s[2] + bell() * 0.045, 14];
-    }
-    const r = rand() ** 0.7 * 1.6;
-    const a = Math.floor(rand(0, 3)) * 2.094 + r * 2.6 + bell() * 0.55;
-    return [Math.cos(a) * r, bell() * 0.14 * (1.3 - r * 0.6), Math.sin(a) * r, 13];
-  });
-};
+  return pack([...faces, ...dust(110)]);
+}
 
-export const helix = (count) => fill(count, () => { // steps climbing upwards
-  const t = rand(-1, 1);
-  const a = t * 7;
-  if (Math.random() < 0.35) {
-    const step = Math.round(t * 13) / 13; const b = step * 7; const k = rand(-1, 1);
-    return [Math.cos(b) * 0.3 * k, step * 1.2, Math.sin(b) * 0.3 * k, 16];
-  }
-  const side = Math.random() < 0.5 ? 0 : Math.PI;
-  return [Math.cos(a + side) * 0.3 + bell() * 0.015, t * 1.2, Math.sin(a + side) * 0.3 + bell() * 0.015, 15];
-});
+export const scatter = () => pack(Array.from({ length: COUNT }, () => splinter([rand(-3.4, 3.4), rand(-2.2, 2.2), rand(-2, 1.6)], rand(0.02, 0.07))));
+
+// A tunnel of blades that turns around the page
+export const vortex = () => pack(Array.from({ length: COUNT }, () => {
+  const x = rand(-2.8, 2.8); const a = rand(0, Math.PI * 2); const r = 0.62 + rand() ** 2 * 0.75;
+  const at = (dx, da, dr = 0) => [x + dx, Math.cos(a + da) * (r + dr), Math.sin(a + da) * (r + dr)];
+  const long = rand(0.05, 0.3);
+  return { points: [at(-long, 0), at(long, 0.02), at(long * 0.4, rand(0.03, 0.1), 0.02)], from: [x, 0, 0] };
+}));
+
+// A turning ring with one gem for every project
+export function ring(projects) {
+  const gems = Array.from({ length: Math.max(1, projects) }, (_, i) => {
+    const a = (i / projects) * Math.PI * 2;
+    const at = [Math.cos(a) * 1.35, Math.sin(a * 3) * 0.08, Math.sin(a) * 1.35];
+    const w = 0.075; const h = i % 3 ? 0.17 : 0.26;
+    const side = [[w, 0, 0], [0, 0, w], [-w, 0, 0], [0, 0, -w]].map((d) => d.map((v, k) => v + at[k]));
+    return side.flatMap((p, k) => [h, -h].map((up) => ({ points: [p, side[(k + 1) % 4], [at[0], at[1] + up, at[2]]], from: at })));
+  }).flat();
+  return pack([...gems, ...dust(240)]);
+}

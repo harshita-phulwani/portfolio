@@ -2,7 +2,7 @@ import { CATEGORIES } from '../content/categories';
 
 const color = {
   name: 'color', label: 'Accent colour', type: 'select', initial: '#2DD4BF',
-  options: [['#2DD4BF', 'Teal'], ['#A78BFA', 'Violet']],
+  options: [['#2DD4BF', 'Red'], ['#A78BFA', 'Cream']], // saved under the codes of an earlier design
 };
 
 // Describes the two editable lists: how to show a row and which fields the form has.

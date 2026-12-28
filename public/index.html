@@ -4,30 +4,21 @@
     <meta charset="utf-8" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B1220" />
+    <meta name="theme-color" content="#0F1923" />
     <script>
       // Use the visitor's saved theme before anything is drawn. The admin page stays dark.
       try {
         if (localStorage.getItem('theme') === 'light' && !/^\/admin/.test(window.location.pathname)) {
           document.documentElement.dataset.theme = 'light';
-          document.querySelector('meta[name="theme-color"]').content = '#F8F4FF';
+          document.querySelector('meta[name="theme-color"]').content = '#ECE8E1';
         }
       } catch (e) {}
     </script>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>
-    <defs>
-        <linearGradient id='hpGradient' x1='0%' y1='0%' x2='100%' y2='0%'>
-            <stop offset='0%' style='stop-color:%236C5DD3;stop-opacity:1' />
-            <stop offset='100%' style='stop-color:%23E95BCB;stop-opacity:1' />
-        </linearGradient>
-    </defs>
-    <text x='50%' y='55%' text-anchor='middle' dominant-baseline='middle' font-family='Orbitron, sans-serif' font-weight='700' font-size='65px' fill='url(%23hpGradient)'>HP</text>
-</svg>">
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M0 0h84l16 16v84H16L0 84z' fill='%23FF4655'/><path d='M14 22l12 5v18l10 4V27l12-5v56H36V62l-10-4v20H14zM54 22h26l8 8v24l-8 8H66v16H54zM66 34v16h10V34z' fill='%230F1923' fill-rule='evenodd'/></svg>">
     <title>Harshita Phulwani-You'll find me here!</title>
-    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

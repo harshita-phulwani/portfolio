@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { flushSync } from 'react-dom';
 
-const COLORS = { dark: '#0B1220', light: '#F8F4FF' };
+const COLORS = { dark: '#0F1923', light: '#ECE8E1' };
 export const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const getTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
 
@@ -16,22 +16,16 @@ function apply(theme) {
 export function useTheme() {
   const [theme, setTheme] = useState(getTheme);
 
-  // The new theme opens like an iris from the button that was pressed.
-  const toggle = (event) => {
+  // The new theme cuts across the page in one diagonal slash.
+  const toggle = () => {
     const next = getTheme() === 'dark' ? 'light' : 'dark';
     const change = () => { flushSync(() => setTheme(next)); apply(next); };
-    window.dispatchEvent(new Event('blink'));
     if (!document.startViewTransition || calm()) { change(); return; }
 
-    const box = event.currentTarget.getBoundingClientRect();
-    const x = box.left + box.width / 2;
-    const y = box.top + box.height / 2;
-    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    const transition = document.startViewTransition(change);
-    transition.ready.then(() => {
+    document.startViewTransition(change).ready.then(() => {
       document.documentElement.animate(
-        { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-        { duration: 650, easing: 'cubic-bezier(0.6, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
+        { clipPath: ['polygon(0 0, 0 0, -60% 100%, -60% 100%)', 'polygon(0 0, 160% 0, 100% 100%, -60% 100%)'] },
+        { duration: 600, easing: 'cubic-bezier(0.7, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' },
       );
     }).catch(() => {}); // skipped by the browser: the theme has still changed
   };

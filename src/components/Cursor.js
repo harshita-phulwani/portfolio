@@ -1,59 +1,60 @@
 import { useEffect, useRef } from 'react';
 
-const TARGETS = 'a, button, input, .proj-card';
+const TARGETS = 'a, button, input';
 
-function describe(el) {
-  if (!el) return '';
-  if (el.dataset.see) return el.dataset.see;
-  if (el.matches('.proj-card')) return 'project';
-  if (el.matches('input')) return 'text';
-  return el.matches('a') ? 'link' : 'button';
-}
-
-// A detection frame that locks on to whatever the mouse touches.
+// A crosshair. It opens up while the mouse moves, closes on anything that can be clicked,
+// and shows a hit marker on a click.
 export default function Cursor() {
-  const frameRef = useRef(null);
-  const dotRef = useRef(null);
+  const ref = useRef(null);
   const tagRef = useRef(null);
 
   useEffect(() => {
-    const frame = frameRef.current; const dot = dotRef.current;
-    let x = -1; let y = -1; let queued = 0;
+    const el = ref.current;
+    let x = -1; let y = -1; let px = 0; let py = 0; let gap = 5; let frame = 0; let shot = 0;
 
     const update = () => {
-      queued = 0;
+      frame = 0;
       if (x < 0) return;
-      const under = document.elementFromPoint(x, y);
-      const target = under?.closest(TARGETS);
-      const box = target?.getBoundingClientRect();
-      const size = box ? [box.left - 6, box.top - 6, box.width + 12, box.height + 12] : [x - 18, y - 18, 36, 36];
-      const label = describe(target) || (under?.closest('.hero') ? 'visitor' : '');
-      dot.style.transform = `translate(${x - 3}px, ${y - 3}px)`;
-      frame.style.transform = `translate(${size[0]}px, ${size[1]}px)`;
-      frame.style.width = `${size[2]}px`;
-      frame.style.height = `${size[3]}px`;
-      tagRef.current.textContent = label;
-      frame.style.opacity = 1; dot.style.opacity = 1;
+      const target = document.elementFromPoint(x, y)?.closest(TARGETS);
+      const speed = Math.hypot(x - px, y - py);
+      px = x; py = y;
+      const goal = shot > 0 ? 15 : target ? 3 : Math.min(16, 5 + speed * 0.5);
+      shot -= 1;
+      gap += (goal - gap) * 0.3;
+      el.style.transform = `translate(${x}px, ${y}px)`;
+      el.style.setProperty('--gap', `${gap.toFixed(1)}px`);
+      el.classList.toggle('on-target', Boolean(target));
+      tagRef.current.textContent = target?.dataset.see || '';
+      el.style.opacity = 1;
+      if (Math.abs(goal - gap) > 0.2 || shot > 0) queue();
     };
-    const queue = () => { queued ||= requestAnimationFrame(update); };
+    function queue() { frame ||= requestAnimationFrame(update); }
     const move = (e) => { if (e.pointerType === 'mouse') { x = e.clientX; y = e.clientY; queue(); } };
-    const leave = () => { frame.style.opacity = 0; dot.style.opacity = 0; };
+    const click = () => {
+      if (x < 0) return;
+      shot = 5; queue();
+      el.querySelector('.hit').animate([{ opacity: 1, transform: 'scale(0.6)' }, { opacity: 1, transform: 'scale(1)', offset: 0.4 }, { opacity: 0, transform: 'scale(1.25)' }], 280);
+    };
+    const leave = () => { el.style.opacity = 0; };
 
     window.addEventListener('pointermove', move, { passive: true });
+    window.addEventListener('pointerdown', click, { passive: true });
     window.addEventListener('scroll', queue, { passive: true });
     document.documentElement.addEventListener('mouseleave', leave);
     return () => {
-      cancelAnimationFrame(queued);
+      cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerdown', click);
       window.removeEventListener('scroll', queue);
       document.documentElement.removeEventListener('mouseleave', leave);
     };
   }, []);
 
   return (
-    <div aria-hidden="true">
-      <div ref={frameRef} className="cursor cursor-frame corners"><span ref={tagRef} /></div>
-      <div ref={dotRef} className="cursor cursor-dot" />
+    <div ref={ref} className="cursor" aria-hidden="true">
+      <i /><i /><i /><i />
+      <svg className="hit" width="34" height="34" viewBox="0 0 34 34"><path d="M4 4l8 8M30 4l-8 8M4 30l8-8M30 30l-8-8" stroke="currentColor" strokeWidth="2.5" /></svg>
+      <span ref={tagRef} />
     </div>
   );
 }
